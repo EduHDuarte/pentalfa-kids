@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teste dos sons</title>
+<style>
+  body { font-family: sans-serif; margin: 0; padding: 24px; background: #fffaf0; color: #222; text-align: center; }
+  button { font-size: 28px; padding: 28px 40px; margin: 12px; border-radius: 20px; border: 3px solid #333; background: #ffd966; min-width: 280px; }
+  #reveal { background: #cfe8ff; font-size: 20px; padding: 14px 24px; min-width: 0; }
+  #status { font-size: 22px; margin: 16px; min-height: 1.5em; }
+  ol { display: inline-block; text-align: left; font-size: 22px; }
+</style>
+</head>
+<body>
+<h1>Teste dos sons</h1>
+<p>Toque em "Tocar o próximo" quatro vezes e diga o que cada som parece ser.</p>
+<button id="next">Tocar o próximo</button><br>
+<div id="status"></div>
+<button id="reveal">Mostrar respostas</button>
+<ol id="answers" hidden></ol>
+<script>
+// ---- Copy of src/audio.js at increment 3 (SOUNDS, unlock, state, log, play), verbatim except that
+// ---- the "export" keywords are dropped.
+// The four sounds of specs/3-screens/index.md, *Sounds*, synthesised with Web Audio (S5-Q5):
+// nothing is embedded. The parameters sit in one table, to be tuned after the user has heard them
+// (R-23's check). Sound starts only after a lift has given the page user activation (`unlock`).
+
+// Each note: [start s, frequency Hz, length s, peak gain, oscillator type]
+const SOUNDS = {
+  // a short high "plink", like a drop or a xylophone note, ≈ 0.2 s
+  move: { notes: [[0, 1568, 0.2, 0.35, 'sine'], [0, 3136, 0.08, 0.08, 'sine']], lowpass: 0 },
+  // a soft low double "dum-dum", like a muffled drum — never a buzzer, ≈ 0.3 s
+  notHere: { notes: [[0, 130, 0.13, 0.5, 'triangle'], [0.16, 110, 0.14, 0.45, 'triangle']], lowpass: 500 },
+  // three notes going down slowly, ≈ 0.8 s
+  stuck: {
+    notes: [[0, 659, 0.26, 0.28, 'triangle'], [0.27, 523, 0.26, 0.28, 'triangle'], [0.54, 440, 0.3, 0.28, 'triangle']],
+    lowpass: 2500,
+  },
+  // a rising arpeggio ending on a small bell, ≈ 1.5 s
+  win: {
+    notes: [
+      [0, 523, 0.18, 0.25, 'triangle'], [0.15, 659, 0.18, 0.25, 'triangle'], [0.3, 784, 0.18, 0.25, 'triangle'],
+      [0.45, 1047, 1.0, 0.3, 'sine'], [0.45, 2637, 0.6, 0.06, 'sine'], [0.45, 4186, 0.3, 0.03, 'sine'],
+    ],
+    lowpass: 0,
+  },
+};
+
+let ctx = null;
+const played = []; // the names played, for the browser tests (R-23)
+
+/** Create or resume the AudioContext, inside a lift's user activation (the autoplay policy). */
+function unlock() {
+  try {
+    if (!ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      ctx = new AC();
+    }
+    if (ctx.state === 'suspended') ctx.resume();
+  } catch (e) {
+    ctx = null; // no sound: the game plays on silently (R-24)
+  }
+}
+
+function state() {
+  return ctx ? ctx.state : 'none';
+}
+
+function log() {
+  return played;
+}
+
+function play(name) {
+  const s = SOUNDS[name];
+  if (!s) return;
+  played.push(name);
+  if (!ctx || ctx.state !== 'running') return;
+  const t0 = ctx.currentTime + 0.01;
+  let out = ctx.destination;
+  if (s.lowpass) {
+    const f = ctx.createBiquadFilter();
+    f.type = 'lowpass';
+    f.frequency.value = s.lowpass;
+    f.connect(ctx.destination);
+    out = f;
+  }
+  for (const [start, freq, len, peak, type] of s.notes) {
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = type;
+    o.frequency.value = freq;
+    const a = t0 + start;
+    g.gain.setValueAtTime(0.0001, a);
+    g.gain.exponentialRampToValueAtTime(peak, a + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, a + len);
+    o.connect(g);
+    g.connect(out);
+    o.start(a);
+    o.stop(a + len + 0.02);
+  }
+}
+
+// ---- End of the copy.
+
+const LABELS = {
+  move: 'jogada (plink)',
+  notHere: 'aqui não (dum-dum)',
+  stuck: 'sem saída (três notas descendo)',
+  win: 'vitória (arpejo e sino)',
+};
+const order = Object.keys(LABELS).sort(() => Math.random() - 0.5);
+let n = 0;
+const status = document.getElementById('status');
+document.getElementById('next').addEventListener('click', () => {
+  unlock();
+  if (n >= order.length) { status.textContent = 'Os quatro sons já tocaram. Toque de novo para ouvir outra vez.'; n = 0; }
+  const name = order[n];
+  n += 1;
+  // the first press creates the context; give it a moment to start running
+  setTimeout(() => { play(name); }, state() === 'running' ? 0 : 150);
+  status.textContent = 'Som ' + n + ' de ' + order.length;
+});
+document.getElementById('reveal').addEventListener('click', () => {
+  const ol = document.getElementById('answers');
+  ol.innerHTML = '';
+  for (const name of order) {
+    const li = document.createElement('li');
+    li.textContent = LABELS[name];
+    ol.appendChild(li);
+  }
+  ol.hidden = false;
+});
+</script>
+</body>
+</html>

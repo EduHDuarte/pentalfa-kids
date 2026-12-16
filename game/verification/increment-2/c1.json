@@ -1,0 +1,305 @@
+{
+  "date": "2026-12-01T20:36:28.855Z",
+  "file": "file:///private/tmp/claude-501/-Users-eduardoduarte-Projects-personal-pentalfa--claude-worktrees-peaceful-bun-7d8666/d0245f01-a82d-4a1b-b943-275bfd63bac5/scratchpad/inc2/game/dist/pentalfa.html",
+  "scenarios": [
+    {
+      "name": "open-every-card 960x600",
+      "ok": true,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "inert-touches 960x600",
+      "ok": true,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "move-level-1 960x600",
+      "ok": true,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "play-L1 960x600",
+      "ok": true,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "play-L2 960x600",
+      "ok": true,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "play-L3 960x600",
+      "ok": true,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "play-L4 960x600",
+      "ok": true,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "play-L5 960x600",
+      "ok": true,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "play-L6 960x600",
+      "ok": true,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "play-L7 960x600",
+      "ok": true,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "play-L8 960x600",
+      "ok": true,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "rotate 960x600",
+      "ok": true,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "open-every-card 600x960",
+      "ok": true,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "inert-touches 600x960",
+      "ok": true,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "move-level-1 600x960",
+      "ok": true,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "play-L1 600x960",
+      "ok": true,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "play-L2 600x960",
+      "ok": true,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "play-L3 600x960",
+      "ok": true,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "play-L4 600x960",
+      "ok": true,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "play-L5 600x960",
+      "ok": true,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "play-L6 600x960",
+      "ok": true,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "play-L7 600x960",
+      "ok": true,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "play-L8 600x960",
+      "ok": true,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "rotate 600x960",
+      "ok": true,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "open-every-card 960x470",
+      "ok": true,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "inert-touches 960x470",
+      "ok": true,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "move-level-1 960x470",
+      "ok": true,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "play-L1 960x470",
+      "ok": true,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "play-L2 960x470",
+      "ok": true,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "play-L3 960x470",
+      "ok": true,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "play-L4 960x470",
+      "ok": true,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "play-L5 960x470",
+      "ok": true,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "play-L6 960x470",
+      "ok": true,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "play-L7 960x470",
+      "ok": true,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "play-L8 960x470",
+      "ok": true,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "rotate 960x470",
+      "ok": true,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "open-every-card 600x830",
+      "ok": true,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "inert-touches 600x830",
+      "ok": true,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "move-level-1 600x830",
+      "ok": true,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "play-L1 600x830",
+      "ok": true,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "play-L2 600x830",
+      "ok": true,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "play-L3 600x830",
+      "ok": true,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "play-L4 600x830",
+      "ok": true,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "play-L5 600x830",
+      "ok": true,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "play-L6 600x830",
+      "ok": true,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "play-L7 600x830",
+      "ok": true,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "play-L8 600x830",
+      "ok": true,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "rotate 600x830",
+      "ok": true,
+      "failures": [],
+      "errors": []
+    },
+    {
+      "name": "bars 960x600",
+      "ok": true,
+      "failures": [],
+      "errors": []
+    }
+  ],
+  "ok": true,
+  "browser": "HeadlessChrome/74.0.3729.0",
+  "protocol": "1.3",
+  "browserGetVersion": "HeadlessChrome/74.0.3729.0 (protocol 1.3, @d4a8972e30b604f090aeda5dfff68386ae656267)",
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 26_7_3) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/74.0.3729.0 Safari/537.36"
+}

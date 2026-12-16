@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sonda Pentalfa</title>
+<style>
+body{margin:0;font-family:sans-serif;background:#fff}
+button{font-size:28px;padding:20px 30px;margin:8px;border-radius:16px;border:2px solid #333;background:#fd6}
+#view{font-size:32px;padding:8px 16px;font-weight:bold}
+#log{font:20px/1.25 monospace;white-space:pre-wrap;padding:8px;height:55vh;overflow:auto;background:#eef}
+body.celeb{background:#fbd}
+</style></head><body>
+<div id="view"></div>
+<div>
+<button id="b1">Abrir nível</button>
+<button id="b2">Celebrar</button>
+<button id="b3">Sair da celebração</button>
+</div>
+<div id="log"></div>
+<script>
+var logEl=document.getElementById('log'),viewEl=document.getElementById('view');
+var n=0,celeb=false,view='ESCOLHA DE NÍVEL';
+function log(s){console.log("PROBE "+s);n++;logEl.textContent+=n+' '+(performance.now()/1000).toFixed(1)+'s '+s+'\n';logEl.scrollTop=logEl.scrollHeight}
+function sz(){return window.innerWidth+'x'+window.innerHeight}
+function setView(v){view=v;viewEl.textContent='VISTA: '+v+(celeb?' [CELEBRANDO]':'')}
+setView(view);
+var nav=performance.getEntriesByType('navigation')[0];
+log('LOAD type='+(nav?nav.type:'?')+' url='+location.protocol+' size='+sz()+' histlen='+history.length+' state='+JSON.stringify(history.state));
+function fs(ev){
+  if(document.fullscreenElement)return;
+  log(ev+' -> requestFullscreen');
+  try{document.documentElement.requestFullscreen().then(function(){log('FS resolved '+sz())},function(e){log('FS rejected '+e.name+': '+e.message)})}catch(e){log('FS threw '+e)}
+}
+document.addEventListener('touchend',function(){fs('touchend')},true);
+document.addEventListener('pointerup',function(e){fs('pointerup('+e.pointerType+')')},true);
+document.addEventListener('fullscreenchange',function(){log('fullscreenchange el='+(document.fullscreenElement?'YES':'null')+' '+sz())});
+document.addEventListener('fullscreenerror',function(){log('fullscreenerror')});
+window.addEventListener('resize',function(){log('resize '+sz())});
+window.addEventListener('pageshow',function(e){log('pageshow persisted='+e.persisted)});
+document.addEventListener('visibilitychange',function(){log('visibility '+document.visibilityState)});
+window.addEventListener('popstate',function(e){
+  log('POPSTATE state='+JSON.stringify(e.state)+' celeb='+celeb+' histlen='+history.length);
+  if(celeb){history.pushState({level:1,celeb:1},'');log('  celebration re-pushed');return}
+  if(e.state&&e.state.level)setView('NÍVEL');else setView('ESCOLHA DE NÍVEL');
+});
+document.getElementById('b1').onclick=function(){history.pushState({level:1},'');setView('NÍVEL');log('pushState level histlen='+history.length)};
+document.getElementById('b2').onclick=function(){if(view!=='NÍVEL'){log('Celebrar só no nível');return}celeb=true;document.body.className='celeb';setView('NÍVEL');log('celebration ON')};
+document.getElementById('b3').onclick=function(){celeb=false;document.body.className='';setView('NÍVEL');log('celebration OFF')};
+</script></body></html>

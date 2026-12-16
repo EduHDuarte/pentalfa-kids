@@ -1,0 +1,29 @@
+{
+  "chrome": "158.0.8127.89",
+  "throttle": 6,
+  "viewport": "960x600",
+  "runs": [
+    {
+      "firstTouchAcceptedMs": 73.29999999888241
+    },
+    {
+      "firstTouchAcceptedMs": 70.90000000037253
+    },
+    {
+      "firstTouchAcceptedMs": 77.5,
+      "first-paint": 60,
+      "first-contentful-paint": 60
+    },
+    {
+      "firstTouchAcceptedMs": 79.09999999962747,
+      "first-paint": 60,
+      "first-contentful-paint": 60
+    },
+    {
+      "firstTouchAcceptedMs": 78.09999999962747
+    }
+  ],
+  "worstFirstTouchMs": 79.09999999962747,
+  "medianFirstTouchMs": 77.5,
+  "pass": true
+}

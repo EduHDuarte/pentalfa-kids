@@ -1,0 +1,21 @@
+/* Page-level CSS (architecture.md, *Input and the browser*): no margins, no browser gestures. */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+svg {
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  outline: none;
+}

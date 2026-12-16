@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-01T21:00:35.869Z",
+  "file": "file:///private/tmp/claude-501/-Users-eduardoduarte-Projects-personal-pentalfa--claude-worktrees-peaceful-bun-7d8666/d0245f01-a82d-4a1b-b943-275bfd63bac5/scratchpad/inc3/game/dist/pentalfa.html",
+  "scenarios": [
+    {
+      "name": "move-level-1 960x600",
+      "ok": false,
+      "failures": [
+        "step 30: air = [], expected [\"changing\"]"
+      ],
+      "errors": []
+    },
+    {
+      "name": "stuck-undo-start-over 960x600",
+      "ok": true,
+      "failures": [],
+      "errors": []
+    }
+  ],
+  "ok": false,
+  "browser": "HeadlessChrome/74.0.3729.0",
+  "protocol": "1.3",
+  "browserGetVersion": "HeadlessChrome/74.0.3729.0 (protocol 1.3, @d4a8972e30b604f090aeda5dfff68386ae656267)",
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 26_7_3) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/74.0.3729.0 Safari/537.36"
+}

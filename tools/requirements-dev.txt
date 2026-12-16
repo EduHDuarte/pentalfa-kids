@@ -1,0 +1,9 @@
+# Build- and test-time only.
+#
+#   python3 -m pip install -r tools/requirements-dev.txt
+#   python3 -m playwright install chromium     # screenshots of stage-3 mockups
+#
+# The pipeline tooling (tools/sdd.py, tools/hooks/) uses the standard library only. The
+# build stage adds whatever specs/5-architecture/ decides, in game/.
+pytest==9.1.1
+playwright==1.63.0

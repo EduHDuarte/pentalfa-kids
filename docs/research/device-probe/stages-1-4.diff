@@ -1,0 +1,590 @@
+diff --git a/CONTEXT.md b/CONTEXT.md
+index 526b34c..bfd6c7b 100644
+--- a/CONTEXT.md
++++ b/CONTEXT.md
+@@ -81,6 +81,10 @@ does afterwards is ignored. Only the reset control waits, for a 3-second hold (R
+ **level choice** — the screen with the eight level pictures, where every session starts and
+ every level ends. Never a menu or a home screen.
+ 
++**armed** — the game can absorb the next system back press: a touch, at its lift, has made a
++history entry that no back press has used yet (R-48). *Unarmed* otherwise; a press then leaves
++the page.
++
+ **celebration** — the at-most-3-second animation on the board after a win, during which touches
+ do nothing (R-27). The only time the game changes screen without a touch.
+ 
+diff --git a/specs/1-product/product.md b/specs/1-product/product.md
+index 45322cd..bf5dac3 100644
+--- a/specs/1-product/product.md
++++ b/specs/1-product/product.md
+@@ -27,10 +27,19 @@ What the teacher does outside of play — steps 1–2 once per tablet, step 3 be
+ 1. Copy the game file to the tablet and open it from the Files app **in Chrome** (R-01). If
+    Android asks which app to use, choose Chrome: the built-in "HTML Viewer" app has JavaScript
+    turned off and shows the game as a dead page
+-   (`docs/research/old-android-chrome-baseline.md`, §3).
++   (`docs/research/old-android-chrome-baseline.md`, §3). On Android 4.4, which has no Files app
++   of its own, open it with the tablet's file manager, or type its address in Chrome
++   (`file:///sdcard/Download/` followed by the file's name) — untested, since Android 4.4 cannot
++   be checked here (`requirements.md`, *Where checks run*). If the game does not run, the
++   tablet's Chrome is below 74 and the tablet is outside the target (R-05). Then touch an empty
++   spot of the level choice once; if Android shows a notice about full screen (it does the first
++   time on the emulated Android 16; other versions may differ), dismiss it (R-42;
++   `docs/research/device-probe/README.md`).
+ 2. Turn on **app pinning** (Android: *Settings › Security › App pinning*, wording varies by
+-   brand) and pin Chrome with the game open, so the child cannot leave with the system back or
+-   home buttons. App pinning exists from Android 5.0; on Android 4.4 tablets this step is not
++   brand) and pin Chrome with the game open, so the child cannot leave Chrome with the system back or
++   home buttons. A back press can still end the game's page (R-48: only one press per touch is
++   absorbed); Chrome stays pinned, and the teacher unpins it and reopens the file (F-11). App
++   pinning exists from Android 5.0; on Android 4.4 tablets this step is not
+    possible and the child can leave the game. The game cannot do this itself (R-48; Android app pinning,
+    `docs/research/offline-single-html-on-tablets.md`, §5).
+ 3. Between children, hold the reset control on the level choice for 3 seconds (R-18).
+diff --git a/specs/1-product/requirements.md b/specs/1-product/requirements.md
+index eecd8a3..e9866e7 100644
+--- a/specs/1-product/requirements.md
++++ b/specs/1-product/requirements.md
+@@ -3,6 +3,20 @@
+ Every requirement has a stable ID. IDs are never reused; a dropped requirement stays here,
+ marked retired. Each one says how someone who did not write it can check it.
+ 
++**Where checks run.** *(Decided by the user, 2026-12-01: there will be no test on a school
++tablet.)* Every check runs on this side, in three places:
++
++- **desktop Chrome** (current), with DevTools device emulation, CPU throttling and the Rendering
++  panel;
++- **Chromium 74 on the desktop** — an official old build from the Chromium snapshot archive, the
++  engine of the R-05 floor;
++- **the Android emulator** — Android 16 (API 36, Play Store image, its stock Chrome), with the
++  file copied to the device and opened from the Files app, as a teacher would (F-01, F-02).
++
++Android 4.4 cannot be emulated on the machine that runs the checks (only Android 5.0 and later
++run there — `docs/research/emulator-verification.md`, §1); it stays in the floor unverified
++(R-05). Where a check below says "the emulator", it means the Android 16 one.
++
+ ## Constraints
+ 
+ ### Technology and distribution
+@@ -16,14 +30,16 @@ JavaScript (cannot validate moves or detect win and stuck).*
+ 
+ - **R-01 — One file.** The whole game is a single self-contained `.html` file. Scripts, styles,
+   images, fonts and sounds are embedded in it.
+-  *Check:* copy only that file to an Android tablet's storage, open it from the Files app in
+-  Chrome, and play; everything in this spec works.
++  *Check:* copy only that file to the emulator's storage (`Download`), open it from the Files
++  app in Chrome, and play every level; everything in this spec works. On the desktop, the
++  DevTools network log shows no resource loaded but the file itself.
+ - **R-02 — Offline.** The game makes no network request, ever.
+-  *Check:* open it with the tablet in airplane mode and play every level; the browser's network
+-  log, when inspected on a desktop, shows no request other than loading the file itself.
++  *Check:* open it with the emulator in airplane mode and play every level; the browser's network
++  log on the desktop shows no request other than loading the file itself.
+ - **R-03 — Nothing to install.** Playing needs only the tablet's stock browser. No app store,
+   plugin, account or extension.
+-  *Check:* on a freshly reset Android tablet within R-05, open the file in Chrome and play.
++  *Check:* on a newly created emulator device (the equivalent of a factory reset), with no Google
++  account and nothing installed, open the file in the stock Chrome and play.
+ - **R-04 — JavaScript is allowed** and required; no other runtime is.
+   *Check:* code review — the file contains no reference to any external runtime or library
+   fetched at load time (covered by R-02).
+@@ -38,15 +54,20 @@ orientation (children rotate tablets); "the two most recent Chrome versions" (ol
+ get them); a Chrome 49 floor for never-updated tablets (fallbacks in many places for a case not
+ yet known to exist).*
+ 
+-- **R-05 — Platform floor: Android 4.4+ with Chrome 74+ (provisional).** The game works on
++- **R-05 — Platform floor: Android 4.4+ with Chrome 74+.** The game works on
+   Android tablets from Android 4.4, in Chrome 74 or later. *(Decided by the user on the reviewer's question, 2026-11-30.)* Chrome 74 is the first Chrome for
+   Android with every feature these requirements lean on natively, `prefers-reduced-motion`
+   (R-38) being the newest. Android 4.4 can run up to Chrome 81 and Android 5.0 up to Chrome 95
+   (research doc, §1), so including 4.4 costs nothing.
+-  *Provisional:* nobody has yet seen a school tablet's Chrome version. Below 74, this floor must
+-  be re-decided (see Open questions).
+-  *Check:* play every level end to end in Chrome 74 on Android 4.4 (an emulator image will do)
+-  and on the newest Chrome on an Android tablet.
++  *Final, not provisional (decided by the user, 2026-12-01):* nobody will read a school tablet's
++  Chrome version; a tablet below Chrome 74 is outside the target, and the game makes no fallback
++  for it. Android 4.4 stays in the floor although it cannot be verified here (see *Where checks
++  run*): what the game depends on is Chrome's engine, which Chromium 74 covers. On Android 4.4,
++  which has no Files app of its own, the way to open the file is in F-01 and is untested.
++  *Check:* (1) play every level end to end in Chromium 74 on the desktop, at the R-06 viewports;
++  (2) a static check of the built file — a syntax and API compatibility check targeting Chrome 74,
++  whose tool is chosen in stage 5 — finds nothing newer than Chrome 74; (3) play every level in the emulator's stock Chrome, opened from the Files
++  app.
+ - **R-06 — Screen size.** Every requirement holds on any tablet whose viewport is at least
+   **960×600 CSS px** in landscape (600×960 in portrait), whatever its physical size — 7″ tablets
+   included. *(Decided by the user on the reviewer's question, 2026-11-30.)* The floor sits at or below the smaller reference devices: an 8″ Android tablet at 1280×800 device
+@@ -59,8 +80,8 @@ yet known to exist).*
+ - **R-07 — Both orientations.** The game is fully playable in portrait and in landscape. Rotating
+   the tablet at any moment changes the layout only: no move, level, mark or other state is lost
+   or altered.
+-  *Check:* rotate the tablet in the middle of a level, on the win screen and on every other
+-  screen; the state before and after is identical.
++  *Check:* rotate the emulator in the middle of a level, during the win celebration and on every
++  other screen; the state before and after is identical.
+ - **R-08 — retired.** (Briefly drafted as "phones are not a target" before the user had decided
+   it. The user has since decided phones are out: `scope.md`.)
+ 
+@@ -206,7 +227,7 @@ become noise); the browser's synthesized voice (pt-BR offline voice not guarante
+ - **R-24 — No speech, no in-game mute.** The game never speaks. It has no sound or mute control;
+   loudness is the tablet's volume.
+   *Check:* play every level with sound on: no spoken word is heard; no screen has a sound
+-  control. With the tablet muted, the game is silent and fully playable.
++  control. With the emulator's media volume at zero, the game is silent and fully playable.
+ - **R-25 — No words to read.** *(Inferred, confirmed by the user, 2026-11-30.)* No word, letter or digit appears anywhere the child plays or
+   chooses. Everything the child must understand — including how to make a move (R-09, R-10) —
+   is shown by pictures and animation: the move animation (R-10), the lit destinations (R-29) and
+@@ -299,9 +320,10 @@ board (removes the discovery of one's own mistake).*
+ tighter budget such as 60 fps and 300 KB (could cost the animations that teach the rule, R-25,
+ without knowing the device).*
+ 
+-Until a school tablet is available, every check below runs in desktop Chrome with DevTools CPU
+-throttling at **6×** ("low-end mobile"), at 960×600; once a school tablet is available, it is
+-repeated there.
++Every check below runs in desktop Chrome with DevTools CPU throttling at **6×** ("low-end
++mobile"), at 960×600. That throttled desktop is the stand-in for a weak tablet, and the final
++measure: there is no school tablet to repeat it on *(decided by the user, 2026-12-01)*. The
++emulator is not used for timing (its speed says nothing about a real tablet's).
+ 
+ - **R-44 — Touch response ≤ 100 ms.** The visible reaction to any touch on a point or control
+   (piece placed, shake, destinations lit, control pressed) starts within 100 ms of the touch.
+@@ -343,8 +365,11 @@ eight scenes). More themes are out of this version — `scope.md`.*
+ - **R-41 — Browser gestures are disabled over the game.** Pull-to-refresh, pinch and double-tap
+   zoom, the long-press menu and text selection do not happen anywhere in the game. Holding the
+   reset control (R-18) still works.
+-  *Check:* on the tablet, try each gesture on every screen: the page neither reloads, zooms,
+-  selects nor shows a menu.
++  *Check:* in the emulator, opened from the Files app, try each gesture on every screen
++  (pull-to-refresh by a downward swipe from the top of the page, `adb shell input swipe`; pinch
++  with the emulator window's two-finger input, Ctrl/Cmd held while dragging; double tap, two
++  `adb shell input tap` in quick succession; long press, `adb shell input swipe x y x y 1000`): the page neither reloads, zooms, selects nor shows a
++  menu.
+ - **R-42 — Full screen on touch.** Every touch on the game while it is not in full screen —
+   the first one after opening, and any after the child has left full screen — asks the browser
+   for full screen (Fullscreen API), and also acts as it normally would (a touch on a level
+@@ -360,13 +385,15 @@ eight scenes). More themes are out of this version — `scope.md`.*
+   stage 2, 2026-11-30. Rejected: only the first touch after opening asks — once left, full
+   screen would not come back until the file is reopened; a first touch that only asks — a touch
+   with no visible effect reads as broken.)*
+-  *Check:* open the file and touch a level picture once: the address bar disappears and the
+-  level opens. Leave full screen with a system gesture: play continues unchanged; touch again:
+-  full screen returns and the touch acts. *(Whether Chrome grants full screen to a page opened
+-  from the Files app is untested — deferred to a device test, see Open questions.)*
++  *Check:* in the emulator, open the file from the Files app and touch a level picture once: the
++  address bar disappears and the level opens. Leave full screen with a system gesture: play
++  continues unchanged; touch again: full screen returns and the touch acts. In Chromium 74 on the
++  desktop, the same touches (DevTools touch emulation) ask for full screen at the lift. *(Chrome
++  grants full screen to a page opened from the Files app: emulator probe, 2026-12-01 — Open
++  questions, item 2.)*
+ - **R-48 — Staying in the game is the teacher's setup.** The game does not try to keep the child
+-  from leaving with the system back and home buttons (out of a browser's reach; the only press it
+-  absorbs is back during the celebration, below); keeping the child inside is left to
++  from leaving with the system home button, and absorbs the back button only as far as the
++  browser lets it (one press per touch, below); keeping the child inside is left to
+   Android's app pinning, set up by the teacher as described in `product.md`, *Preparing the
+   tablets*. App pinning exists from Android 5.0
+   ([Android 5.0 API overview](https://developer.android.com/about/versions/android-5.0)); on
+@@ -376,15 +403,37 @@ eight scenes). More themes are out of this version — `scope.md`.*
+   control does (R-28): it returns to the level choice and discards the level's moves. During the
+   celebration (R-27) the game absorbs it: the press has no effect, like any touch then
+   *(decided by the user in stage 2, 2026-11-30: a stray press at the moment of the win should
+-  not throw the child out)*. On the level choice the game does not handle it and the browser
+-  does what it normally does. *(Decided by the user in stage 2, 2026-11-30. Rejected: leaving the
+-  system back to the browser everywhere — a stray press mid-level would leave the game and need
+-  an adult to reopen it; catching it on every screen — that is blocking it, against this
+-  requirement.)* What the browser then does on the level choice of a pinned Chrome is part of
+-  the deferred device test (Open questions, item 3).
+-  *Check:* `product.md` describes app pinning; follow it on an Android 5.0+ tablet and verify the
+-  system back and home buttons do not leave Chrome. Make some moves on a level and press the
+-  system back button: the level choice appears; reopen the level: it is empty.
++  not throw the child out)*. On the level choice the game also absorbs it: the press has no
++  effect. *(Decided by the user, 2026-12-01, reversing stage 2's "on the level choice the game
++  does not handle it": the emulator probe showed that a back press on the level choice closes the
++  game's page even with Chrome pinned, leaving the child on a blank Chrome page that only an adult
++  can recover — `docs/research/device-probe/README.md`. Rejected: keeping stage 2's rule; absorbing
++  only inside a level.)*
++  The browser lets a page absorb a back press only with a history entry made while handling a
++  touch: one made otherwise is skipped, and the press leaves the page (probe, case c). The game
++  makes that entry at the **lift** of a touch, the same moment R-42 asks for full screen, because
++  that is when the browser counts the touch as the user's (R-42's sources); the touch itself still
++  acts where it lands. The game is then *armed* (`CONTEXT.md`). So the game absorbs **one press
++  per touch**: every touch that is not ignored (R-40) re-arms it, and a press that finds it unarmed —
++  before the first touch after the file is opened, a second press with no touch in between, or a
++  second press during the celebration, when touches do nothing — goes to the browser, which closes
++  the page; this is accepted. In full screen the first press only leaves full screen and never
++  reaches the game (probe, case b); the next press is handled as above. The home button and
++  Android's unpinning are untouched: the game blocks nothing the teacher uses. *(Rejected in stage
++  2, still: leaving the system back to the browser everywhere — a stray press mid-level would
++  leave the game and need an adult to reopen it.)*
++  *Check:* in the emulator, pin Chrome with the game open (`product.md`, step 2; or
++  `adb shell settings put secure lock_to_app_enabled 1`, then `adb shell am task lock <Chrome's
++  task id>`): the home button does not leave Chrome, and no back press below leaves Chrome either
++  (only the game's page may close, in the unarmed case). Out of full screen, press the system back
++  button (the emulator's, or `adb shell input keyevent 4`) after full taps (finger down and up):
++  make some moves on a level and press it once: the level choice appears; reopen the level: it is
++  empty. Win a level and press it once during the celebration: no effect, the celebration ends
++  normally; a second press then closes the page (accepted). On the level choice, tap an empty spot
++  and press it once: nothing changes; press again without tapping: the page closes (accepted). In
++  full screen, the first press in each case only leaves full screen. *(The armed press on the level
++  choice is inferred from the probe's level case, not probed itself; this check is where it is
++  first seen.)*
+ 
+ ## Accessibility floor
+ 
+@@ -435,8 +484,8 @@ are out — `scope.md`.*
+   reduce`), animations are shortened and simplified, but a move still shows where the piece came
+   from and where it went (it teaches the rule — R-25).
+   *Check:* in desktop Chrome DevTools, emulate `prefers-reduced-motion: reduce` (Rendering
+-  panel); and on a tablet whose Android offers it, enable "remove animations" in the
+-  accessibility settings. In both, moves still show origin and destination and the celebration
++  panel); and in the emulator, enable "remove animations" in Android's accessibility settings.
++  In both, moves still show origin and destination and the celebration
+   has no large movement.
+ - **R-39 — Page language and title.** The page declares `lang="pt-BR"` and has a pt-BR
+   `<title>` — the only visible text of the game, shown only in the browser's tab list:
+@@ -445,16 +494,17 @@ are out — `scope.md`.*
+ 
+ ## Open questions
+ 
+-Deferred by the user, due **before stage 5 is approved**, as one device test on a school tablet:
+-
+-1. Open `chrome://version` and record its Android and Chrome versions. If Chrome is below 74,
+-   R-05 is re-decided (the fallbacks a lower floor needs are listed in
+-   `docs/research/old-android-chrome-baseline.md`, *Implications*).
+-2. Open the game from the Files app and touch once: does Chrome grant full screen (R-42)? R-42
+-   already requires the game to work the same either way; the answer settles which viewport
+-   (R-06: 960×600 or 960×470) is the common case.
+-3. With Chrome pinned (R-48), press the system back button on the level choice: does the page
+-   stay, reload, or close? And inside a level in full screen, celebration included: does the
+-   first press only leave full screen? R-48 does not change either way; the answers are recorded in
+-   `specs/2-flows` (the teacher's flows), which already branch on it. *(Added by the user in
+-   stage 2, 2026-11-30.)*
++*(none)* — the three items deferred to a school-tablet test were closed by the user on
++2026-12-01, when it was decided there would be no such test:
++
++1. **Chrome version:** not read; R-05's floor is final (Chrome 74+), and a tablet below it is
++   outside the target.
++2. **Full screen from the Files app:** probed in the emulator (Android 16, Chrome 133,
++   `docs/research/device-probe/README.md`): granted at the first touch's lift, left by the back
++   button, granted again at the next touch. So full screen is the common case (R-06: 960×600 and
++   larger). Android shows a one-time "full screen" notice on each device, dismissed by the teacher
++   while preparing the tablet (`product.md`, step 1).
++3. **System back button:** probed in the same emulator. Inside a level in full screen the first
++   press only leaves full screen; on the level choice a press closes the page, pinned or not;
++   absorbing a press with a history entry made outside a touch fails. R-48 was changed in
++   consequence (above).
+diff --git a/specs/1-product/scope.md b/specs/1-product/scope.md
+index 00d4c75..98e278f 100644
+--- a/specs/1-product/scope.md
++++ b/specs/1-product/scope.md
+@@ -12,7 +12,7 @@ depend on it are cited.
+   revisiting R-01 (a hosted, installable web app is the path that works on both).
+ - **The challenge's level 7** (circle of 8, jump rule). It cannot be won: at most 6 of 8 points
+   can be occupied (`rules.md`). *Decided 2026-11-30* — see `levels.md`.
+-- **Phones.** The game is designed and tested for tablets only, with a viewport of at least 960×600 CSS px
++- **Phones.** The game is designed for tablets only, and checked on the stand-ins of `requirements.md`, *Where checks run*, with a viewport of at least 960×600 CSS px
+   (R-06). On a phone
+   (about 360×740 CSS px) the board gets at most about 300 px across once margins and controls
+   take their share, so the classic pentalfa's closest points would be 0.449 × 300 / 1.902 ≈
+diff --git a/specs/2-flows/F-01-prepare-tablet.md b/specs/2-flows/F-01-prepare-tablet.md
+index f2b1744..fa356b1 100644
+--- a/specs/2-flows/F-01-prepare-tablet.md
++++ b/specs/2-flows/F-01-prepare-tablet.md
+@@ -11,15 +11,16 @@ end. The game itself does nothing in this flow but load.
+ 
+ ```mermaid
+ flowchart TD
+-    a["1 copy the file to the tablet"] --> b["2 open it from the Files app"]
++    a["1 copy the file to the tablet"] --> b["2 open it from the Files app (Android 4.4: file manager or file:// address)"]
+     b --> c{"3 which app opens it?"}
+     c -->|"Chrome"| d{"4 does the game run?"}
+     c -->|"HTML Viewer or another app"| dead1(["dead-page"])
+     dead1 --> b2["back to step 2, choose Chrome"] --> b
+     d -->|"yes"| choice(["choice"])
++    choice --> n["touch an empty spot; dismiss a full-screen notice if shown"]
+     d -->|"no: Chrome below 74"| dead2(["dead-page"])
+-    dead2 --> stop["R-05 re-decided (deferred device test, item 1)"]
+-    choice --> e{"5 Android 5.0 or later?"}
++    dead2 --> stop["tablet outside the target (R-05)"]
++    n --> e{"5 Android 5.0 or later?"}
+     e -->|"yes"| f["6 pin Chrome with the game open"] --> pinned(["choice, pinned"])
+     e -->|"no: Android 4.4"| unpinned(["choice, not pinned"])
+ ```
+@@ -28,19 +29,22 @@ flowchart TD
+ 
+ 1. The teacher copies the single game file (R-01) to the tablet's storage. Nothing is installed
+    (R-03).
+-2. The teacher opens the file from the Files app.
++2. The teacher opens the file from the Files app. On Android 4.4, which has no Files app of its
++   own, the teacher opens it with the tablet's file manager or types its `file://` address in
++   Chrome (`product.md`, step 1; untested, R-05).
+ 3. Android may ask which app to use.
+    - **Chrome** → step 4.
+    - **"HTML Viewer"** or any other app → the page shows without the game running (`dead-page`;
+      `product.md`, step 1: the HTML Viewer has JavaScript off). Nothing specific is shown (Q8).
+      The teacher goes back to step 2 and chooses Chrome.
+ 4. Chrome loads the file (`loading`, F-02).
+-   - **The game runs** → the level choice appears (`choice`) → step 5.
++   - **The game runs** → the level choice appears (`choice`). The teacher touches an empty spot of
++     it once; if Android shows a notice about full screen (the first time, on the emulated Android
++     16), the teacher dismisses it (`product.md`, step 1; R-42) → step 5.
+    - **The game does not run** → `dead-page`. The only expected cause is a Chrome below 74
+      (R-05); any other cause takes the same path, since nothing specific is shown either way
+-     (Q8). This is the deferred device test, item 1 (`requirements.md`, Open questions): the
+-     teacher, or whoever runs that test, reads `chrome://version`, and R-05 is re-decided before
+-     stage 5. The flow ends here for that tablet until then.
++     (Q8). A tablet whose Chrome is below 74 is outside the target (R-05, final since
++     2026-12-01): the game makes no fallback for it, and the flow ends here for that tablet.
+ 5. Does the tablet have app pinning (Android 5.0 or later, R-48)?
+    - **Yes** → step 6.
+    - **No (Android 4.4)** → the tablet stays usable but not pinned: the child can leave the game
+@@ -48,8 +52,8 @@ flowchart TD
+      `choice`, not pinned.
+ 6. The teacher turns on app pinning in Android's settings and pins Chrome with the game open
+    (`product.md`, step 2). End: `choice`, pinned. From here the system home button cannot leave
+-   Chrome; what the system back button does on the level choice is the deferred device test,
+-   item 3 (F-09).
++   Chrome; the system back button is absorbed by the game as far as the browser allows (R-48,
++   F-09).
+ 
+ ## Screen states
+ 
+diff --git a/specs/2-flows/F-02-open-game.md b/specs/2-flows/F-02-open-game.md
+index eed46b5..b5ebb81 100644
+--- a/specs/2-flows/F-02-open-game.md
++++ b/specs/2-flows/F-02-open-game.md
+@@ -40,8 +40,9 @@ flowchart TD
+ 4. Granted or not:
+    - **Granted** → the browser's bars go away and the game takes the whole screen (about
+      960×600 or larger, R-06).
+-   - **Refused** (or Chrome does not offer it to a page opened from the Files app — deferred device
+-     test, item 2) → the bars stay (about 960×470, R-06). Nothing else differs.
++   - **Refused** → the bars stay (about 960×470, R-06). Nothing else differs. (Chrome does grant
++     it to a page opened from the Files app — emulator probe, `requirements.md`, Open questions,
++     item 2 — so granted is the common case; refused stays possible on other tablets.)
+ 5. The same touch acts as it normally would (Q3): on a level picture the level opens (F-03, step
+    2); on the reset control a hold starts (F-10); anywhere else, nothing more happens and the
+    level choice stays (`choice`).
+diff --git a/specs/2-flows/F-09-leave-level.md b/specs/2-flows/F-09-leave-level.md
+index 5094c9f..ec64429 100644
+--- a/specs/2-flows/F-09-leave-level.md
++++ b/specs/2-flows/F-09-leave-level.md
+@@ -2,8 +2,8 @@
+ 
+ **Satisfies:** R-28, R-48
+ **Actor:** the child. **Trigger:** in a level, outside the celebration, the child touches the
+-back control or presses the system back button; or, on the level choice, presses the system back
+-button.
++back control or presses the system back button; or, during the celebration or on the level
++choice, presses the system back button.
+ 
+ ## Flowchart
+ 
+@@ -12,13 +12,15 @@ flowchart TD
+     p(["any play-* but play-celebration"]) --> a{"1 how?"}
+     a -->|"back control"| d["2 moves discarded"] --> choice(["choice"])
+     a -->|"system back"| fs{"3 in full screen?"}
+-    fs -->|"yes"| x["Chrome leaves full screen only (expected)"] --> p
+-    fs -->|"no"| d
+-    cel(["play-celebration"]) -->|"system back"| cel
+-    choice -->|"system back"| b{"4 what does the browser do?"}
+-    b -->|"pinned: stays (device test item 3)"| choice
+-    b -->|"page reloads (device test item 3)"| f02(["F-02: choice, no marks"])
+-    b -->|"page closes or Chrome leaves (not pinned)"| out(["outside: F-11"])
++    fs -->|"yes"| x["Chrome leaves full screen only"] --> p
++    fs -->|"no, armed"| d
++    fs -->|"no, unarmed"| out(["outside: F-11"])
++    cel(["play-celebration"]) -->|"system back, armed or in full screen"| cel
++    cel -->|"system back, unarmed"| out
++    choice -->|"system back"| b{"4 in full screen? armed?"}
++    b -->|"full screen: leaves it only"| choice
++    b -->|"armed: absorbed"| choice
++    b -->|"unarmed: page closes"| out
+ ```
+ 
+ ## Steps
+@@ -29,24 +31,25 @@ flowchart TD
+    - **System back button** → step 3.
+ 2. One touch returns to the level choice (`choice`). The level's moves and any chosen origin are
+    discarded (R-28): opening the level again starts it empty (F-03). Win marks are unchanged.
+-3. **System back button inside a level** does what the back control does (R-48 as amended — Q2).
+-   - **Not in full screen** → step 2.
+-   - **In full screen** → Chrome is expected to use the press to leave full screen, without
+-     reaching the game; the level is unchanged, and the next touch asks for full screen again
+-     (R-42, F-11). A second press then goes to step 2. Whether Chrome behaves this way is
+-     confirmed by the deferred device test; either way the press ends in the level or in
+-     `choice`.
+-   - During the celebration the game absorbs the button (R-48 as amended — Q9): it has no
+-     effect and the celebration continues (F-08). In full screen, Chrome may still use the press
+-     to leave full screen (device test item 3); the celebration continues either way.
+-4. **System back button on the level choice**: the game does not handle it, and the browser does
+-   what it normally does (R-48). Which of these happens is the deferred device test, item 3
+-   (`requirements.md`, Open questions):
+-   - **Nothing visible** (e.g. pinned Chrome stays on the page, or, in full screen, the press only
+-     leaves full screen) → `choice`.
+-   - **The page reloads** → F-02: a fresh start, no marks (R-17).
+-   - **The page closes, or Chrome goes to the background** (possible when the tablet is not
+-     pinned, Android 4.4 — R-48) → `outside`; F-11 says how the game comes back.
++3. **System back button inside a level** does what the back control does (R-48).
++   - **In full screen** → Chrome uses the press to leave full screen, without reaching the game
++     (emulator probe, `requirements.md`, Open questions, item 3); the level is unchanged, and the
++     next touch asks for full screen again (R-42, F-11). A second press is handled as below.
++   - **Not in full screen** → the game absorbs the press if it is *armed* (`CONTEXT.md`): the
++     lift of every touch arms it once, and a press that reaches the game uses it up (R-48). Armed → step 2. Unarmed (a second
++     press with no touch in between) → the browser closes the page → `outside`, F-11.
++   - **During the celebration** the game absorbs the button (R-48): it has no effect and the
++     celebration continues (F-08). In full screen the first press only leaves full screen. Since
++     touches do nothing during the celebration, nothing re-arms it: a press that finds it
++     unarmed closes the page → `outside`, F-11 (accepted by R-48).
++4. **System back button on the level choice**: the game absorbs it too (R-48, as changed on
++   2026-12-01).
++   - **In full screen** → Chrome leaves full screen only: `choice`.
++   - **Armed** (there has been a touch since the last press reached the game) → nothing
++     happens: `choice`.
++   - **Unarmed** (before the first touch after the file was opened, or a second press with no
++     touch in between) → the browser closes the page, pinned or not → `outside`; F-11 says how
++     the game comes back.
+ 
+ ## Screen states
+ 
+@@ -55,6 +58,5 @@ flowchart TD
+ 
+ ## Open questions
+ 
+-*(none)* — step 4's outcome is the deferred device test, item 3, due before stage 5 is
+-approved (deferred by the user in `requirements.md`). Every outcome already ends in a named
+-place.
++*(none)* — step 4's outcome, once deferred to a device test, was settled by the emulator probe and
++by the change to R-48 (`requirements.md`, Open questions, item 3; 2026-12-01).
+diff --git a/specs/2-flows/F-11-interruptions.md b/specs/2-flows/F-11-interruptions.md
+index a169239..0f706d9 100644
+--- a/specs/2-flows/F-11-interruptions.md
++++ b/specs/2-flows/F-11-interruptions.md
+@@ -44,8 +44,9 @@ flowchart TD
+      when the page went out of sight was cancelled, nothing reset (F-10, Q16).
+    - **The page was reloaded** (Chrome discards background tabs on low-memory tablets) → F-02: the
+      level choice, no marks (R-17). Whatever was in progress is lost; that is accepted by R-17.
+-   - **The page is gone** (the tab was closed, or Chrome was left from the Files app) → the
+-     teacher opens the file again from the Files app → F-02.
++   - **The page is gone** (the tab was closed, Chrome was left from the Files app, or a system
++     back press found the game unarmed — F-09, R-48) → the teacher opens the file again from the
++     Files app (on a pinned tablet, after unpinning Chrome) → F-02.
+ 5. **The file is reloaded or reopened** by anyone, at any time → F-02: always the same start, the
+    level choice with no marks and no level in progress (R-17). Nothing is stored, so nothing
+    comes back (R-17).
+diff --git a/specs/2-flows/index.md b/specs/2-flows/index.md
+index 8cb96bc..f659498 100644
+--- a/specs/2-flows/index.md
++++ b/specs/2-flows/index.md
+@@ -127,7 +127,7 @@ Not designed in stage 3 — named so every branch ends somewhere.
+ | # | Decision | Rejected | Where |
+ |---|---|---|---|
+ | Q1 | Touching the hinted origin keeps the hinted destination pulsing until the move is made. | The hint ends at that touch (the good destination is lost among the lit ones); a one-step hint (contradicts R-09). | R-30 amended; F-05 |
+-| Q2 | Inside a level the system back button does what the back control does. | Leave it to the browser everywhere; catch it on every screen. | R-48 amended; F-09 |
++| Q2 | Inside a level the system back button does what the back control does. *(Its rejected "catch it on every screen" was taken up for the level choice in Q19.)* | Leave it to the browser everywhere; catch it on every screen. | R-48 amended; F-09 |
+ | Q3 | The touch that asks for full screen also acts. | A first touch that only asks. | F-02 |
+ | Q4 | Every touch outside full screen asks for it again. | Only the first touch after opening. | R-42 amended; F-11 |
+ | Q5 | A touch counts where the finger lands. | Counting at lift. | this index |
+@@ -144,9 +144,10 @@ Not designed in stage 3 — named so every branch ends somewhere.
+ | Q16 | The page going out of sight cancels a reset hold; nothing is reset. | Letting the 3 s run while hidden. | F-10, F-11 |
+ | Q17 | The celebration's at most 3 s count from the landing of the winning piece. | From the winning touch (the travel would eat into it). | F-08 |
+ | Q18 | No finger that lifts from the winning move on, the travel included, asks for full screen. | A second finger lifting during the travel asks. | R-42 amended; F-08, this index |
++| Q19 | On the level choice the game also absorbs the system back button, one press per touch (2026-12-01, after the emulator probe showed a press there closes the game even when pinned). | Keep stage 2's rule (the browser handles it); absorb only inside a level. | R-48 changed; F-09, F-11 |
+ 
+ ## Open questions
+ 
+ *(none)* — the questions of the three `spec-reviewer` passes were decided by the user as Q9–Q18.
+-The device test deferred by the user in `requirements.md` (items 1–3, due before stage 5 is
+-approved) is recorded as branches in F-01, F-02, F-09 and F-11, not as open questions here.
++The device test once deferred in `requirements.md` (items 1–3) was replaced on 2026-12-01 by an
++emulator probe and the change to R-48; its outcomes are in F-01, F-02, F-09 and F-11.
+diff --git a/specs/3-screens/S-01-level-choice.md b/specs/3-screens/S-01-level-choice.md
+index a7bbf2b..e4620e9 100644
+--- a/specs/3-screens/S-01-level-choice.md
++++ b/specs/3-screens/S-01-level-choice.md
+@@ -134,8 +134,8 @@ Rotating switches between the two grids at once, with the marks and a mark anima
+ (F-11). A reset hold in progress ends as if the finger lifted, because the browser cancels the
+ touch: the ring empties and nothing is reset (F-10 step 2, F-11 step 2). Landscape is used
+ whenever the viewport is wider than it is tall. The browser bars appearing or going (960×600 ↔ 960×470) only resize the
+-cards. Which of the two is the common case waits on the deferred device test, item 2
+-(`index.md`).
++cards. Full screen is the common case: Chrome grants it to the file opened from the Files app
++(emulator probe, `requirements.md`, Open questions, item 2; `index.md`).
+ 
+ ## Open questions
+ 
+diff --git a/specs/3-screens/S-02-level.md b/specs/3-screens/S-02-level.md
+index 11160b5..ce3faa9 100644
+--- a/specs/3-screens/S-02-level.md
++++ b/specs/3-screens/S-02-level.md
+@@ -288,8 +288,8 @@ control. The tightest case, level 8 at 960×470, matches R-33's feasibility figu
+ Rotating swaps the landscape and portrait layouts at once and rescales the board; the state, the
+ chosen origin and its flowers, a hint, the stuck swinging, a travelling ladybug and the
+ celebration's remaining time are unchanged (F-11). The bars appearing or going (960×600 ↔ 960×470,
+-600×960 ↔ 600×830) only rescale the board. Which case is common waits on the deferred device test,
+-item 2 (`index.md`).
++600×960 ↔ 600×830) only rescale the board. Full screen is the common case (emulator probe,
++`requirements.md`, Open questions, item 2; `index.md`).
+ 
+ ## Open questions
+ 
+diff --git a/specs/3-screens/index.md b/specs/3-screens/index.md
+index 73ddc68..38886ed 100644
+--- a/specs/3-screens/index.md
++++ b/specs/3-screens/index.md
+@@ -139,17 +139,17 @@ they are not confused with the stage-2 decisions (`specs/2-flows/index.md`), cit
+ | F-06 | 1–5 `play-under-way` or `play-empty` (an origin cancelled: `play-under-way`) |
+ | F-07 | 1 `moving` · 2 `play-stuck` (wilting) · 3 `play-stuck`; `hint-undo` over it; `not-here` over it; then `play-under-way`, `play-empty` or S-01 `choice` |
+ | F-08 | 1 `moving` (controls gone) → `play-celebration` · 2 S-01 `choice` · 3 S-01 `mark-appearing` |
+-| F-09 | 1–3 S-01 `choice`; in full screen the same `play-*` state with the browser bars back · celebration: `play-celebration` continues · 4 S-01 `choice`, `loading` or `outside` |
++| F-09 | 1–3 S-01 `choice`; in full screen the same `play-*` state with the browser bars back · celebration: `play-celebration` continues · 4 S-01 `choice` (full screen: the bars come back; armed: unchanged) or `outside` |
+ | F-10 | 1 S-01 `resetting` · 2 S-01 `choice`, marks kept · 3 S-01 `choice`, no marks |
+ | F-11 | 2 the same state, laid out for the new orientation · 3 the same state at 960×470 / 600×830 · 4 `outside`, then the same state, S-01 `mark-appearing`, or `loading` · 5 `loading` → S-01 `choice` |
+ 
+-## Depends on the deferred device test
++## Full screen and the bars
+ 
+-Item 2 of `requirements.md`, *Open questions* (due before stage 5): whether Chrome grants full
+-screen to the file opened from the Files app decides whether the common layout is 960×600 or
+-960×470. Both screens are designed and measured at 960×600, 600×960, 960×470 and 600×830
+-(portrait with the bars, about 130 px less tall — not named in R-06, measured anyway); nothing in
+-them changes with the answer.
++Whether Chrome grants full screen to the file opened from the Files app decides whether the
++common layout is 960×600 or 960×470. It does (emulator probe, `requirements.md`, Open questions,
++item 2, 2026-12-01), so 960×600 is the common case. Both screens are designed and measured at
++960×600, 600×960, 960×470 and 600×830 (portrait with the bars, about 130 px less tall — not named
++in R-06, measured anyway); nothing in them changes with the answer.
+ 
+ ## Open questions
+ 
+diff --git a/specs/4-components/index.md b/specs/4-components/index.md
+index d6201cd..9296329 100644
+--- a/specs/4-components/index.md
++++ b/specs/4-components/index.md
+@@ -153,17 +153,19 @@ user can object to any:
+ - The miniature trail is half the miniature bed radius, 3 to 6 px, and the branch `#8A6136` 8 px,
+   as the stage-3 mockups draw them (C-01, C-04).
+ 
+-## Depends on the deferred device test
++## The closed device-test items
+ 
+-Items 1–3 of `requirements.md`, *Open questions* (due before stage 5 is approved), none of which
+-these documents resolve:
++Items 1–3 of `requirements.md`, *Open questions*, once deferred to a school-tablet test and closed
++on 2026-12-01; none of them changes these documents:
+ 
+ - **Item 1 (Chrome version):** every reduced-motion version here relies on
+-  `prefers-reduced-motion`, native from Chrome 74 (R-05, R-38). Below 74, R-05 is re-decided.
+-- **Item 2 (full screen granted):** C-01's `full` fit, C-04's slots and C-07's size are specified
+-  for 960×600 and 960×470 (and both portraits) alike, so nothing changes with the answer.
+-- **Item 3 (system back):** no component handles the system back button; it is screen behaviour
+-  (R-48, F-09).
++  `prefers-reduced-motion`, native from Chrome 74 (R-05, R-38). R-05's floor is final since
++  2026-12-01, so nothing here needs a fallback.
++- **Item 2 (full screen granted — yes, in the emulator):** C-01's `full` fit, C-04's slots and
++  C-07's size are specified for 960×600 and 960×470 (and both portraits) alike, so nothing changes
++  with the answer.
++- **Item 3 (system back — R-48 changed):** no component handles the system back button; it is
++  screen behaviour (R-48, F-09).
+ 
+ ## To check in the build
+ 

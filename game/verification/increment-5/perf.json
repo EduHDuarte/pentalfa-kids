@@ -1,0 +1,1011 @@
+{
+  "chrome": "158.0.8127.108",
+  "viewport": "960x600",
+  "R-47": {
+    "chrome": "158.0.8127.108",
+    "throttle": 6,
+    "viewport": "960x600",
+    "runs": [
+      {
+        "firstTouchAcceptedMs": 347.69999999925494,
+        "first-paint": 88,
+        "first-contentful-paint": 88
+      },
+      {
+        "firstTouchAcceptedMs": 116.10000000149012,
+        "first-paint": 92,
+        "first-contentful-paint": 92
+      },
+      {
+        "firstTouchAcceptedMs": 126.90000000037253,
+        "first-paint": 92,
+        "first-contentful-paint": 92
+      },
+      {
+        "firstTouchAcceptedMs": 126,
+        "first-paint": 92,
+        "first-contentful-paint": 92
+      },
+      {
+        "firstTouchAcceptedMs": 122,
+        "first-paint": 88,
+        "first-contentful-paint": 88
+      }
+    ],
+    "worstFirstTouchMs": 347.69999999925494,
+    "medianFirstTouchMs": 126,
+    "pass": true
+  },
+  "R-44": {
+    "throttle": 6,
+    "levels": [
+      {
+        "level": 1,
+        "touches": 20,
+        "pointerdowns": 20,
+        "eventTimingEntries": 20,
+        "eventTimingMs": [
+          16,
+          16,
+          16,
+          24,
+          40,
+          32,
+          32,
+          32,
+          32,
+          32,
+          16,
+          32,
+          32,
+          32,
+          32,
+          24,
+          16,
+          32,
+          32,
+          24
+        ],
+        "eventTimingWorstMs": 40,
+        "fallbackWorstMs": 51.399999998509884,
+        "fallbackMedianMs": 33.59999999962747,
+        "errors": [],
+        "pass": true
+      },
+      {
+        "level": 2,
+        "touches": 20,
+        "pointerdowns": 20,
+        "eventTimingEntries": 20,
+        "eventTimingMs": [
+          16,
+          32,
+          32,
+          32,
+          32,
+          32,
+          24,
+          24,
+          16,
+          32,
+          40,
+          32,
+          32,
+          32,
+          16,
+          32,
+          40,
+          16,
+          16,
+          32
+        ],
+        "eventTimingWorstMs": 40,
+        "fallbackWorstMs": 52.5,
+        "fallbackMedianMs": 32.0,
+        "errors": [],
+        "pass": true
+      },
+      {
+        "level": 3,
+        "touches": 20,
+        "pointerdowns": 20,
+        "eventTimingEntries": 20,
+        "eventTimingMs": [
+          24,
+          24,
+          24,
+          32,
+          16,
+          16,
+          16,
+          32,
+          32,
+          32,
+          16,
+          40,
+          24,
+          32,
+          32,
+          24,
+          24,
+          24,
+          24,
+          32
+        ],
+        "eventTimingWorstMs": 40,
+        "fallbackWorstMs": 52.20000000111759,
+        "fallbackMedianMs": 37.200000000186265,
+        "errors": [],
+        "pass": true
+      },
+      {
+        "level": 4,
+        "touches": 20,
+        "pointerdowns": 20,
+        "eventTimingEntries": 20,
+        "eventTimingMs": [
+          24,
+          24,
+          32,
+          24,
+          32,
+          24,
+          16,
+          16,
+          32,
+          32,
+          32,
+          32,
+          16,
+          32,
+          32,
+          32,
+          32,
+          32,
+          32,
+          16
+        ],
+        "eventTimingWorstMs": 32,
+        "fallbackWorstMs": 53,
+        "fallbackMedianMs": 34.299999999813735,
+        "errors": [],
+        "pass": true
+      },
+      {
+        "level": 5,
+        "touches": 20,
+        "pointerdowns": 20,
+        "eventTimingEntries": 20,
+        "eventTimingMs": [
+          24,
+          24,
+          16,
+          16,
+          32,
+          32,
+          32,
+          32,
+          24,
+          24,
+          24,
+          32,
+          24,
+          32,
+          24,
+          24,
+          24,
+          32,
+          32,
+          32
+        ],
+        "eventTimingWorstMs": 32,
+        "fallbackWorstMs": 53,
+        "fallbackMedianMs": 34.39999999944121,
+        "errors": [],
+        "pass": true
+      },
+      {
+        "level": 6,
+        "touches": 20,
+        "pointerdowns": 20,
+        "eventTimingEntries": 20,
+        "eventTimingMs": [
+          24,
+          24,
+          32,
+          16,
+          40,
+          16,
+          16,
+          32,
+          24,
+          24,
+          32,
+          24,
+          24,
+          32,
+          24,
+          40,
+          24,
+          40,
+          24,
+          32
+        ],
+        "eventTimingWorstMs": 40,
+        "fallbackWorstMs": 53.40000000037253,
+        "fallbackMedianMs": 33.75,
+        "errors": [],
+        "pass": true
+      },
+      {
+        "level": 7,
+        "touches": 20,
+        "pointerdowns": 20,
+        "eventTimingEntries": 20,
+        "eventTimingMs": [
+          24,
+          32,
+          16,
+          24,
+          32,
+          32,
+          24,
+          32,
+          16,
+          24,
+          24,
+          24,
+          16,
+          32,
+          24,
+          32,
+          24,
+          32,
+          24,
+          40
+        ],
+        "eventTimingWorstMs": 40,
+        "fallbackWorstMs": 51.5,
+        "fallbackMedianMs": 32.200000000186265,
+        "errors": [],
+        "pass": true
+      },
+      {
+        "level": 8,
+        "touches": 20,
+        "pointerdowns": 20,
+        "eventTimingEntries": 20,
+        "eventTimingMs": [
+          24,
+          24,
+          24,
+          32,
+          32,
+          24,
+          24,
+          16,
+          24,
+          16,
+          16,
+          32,
+          24,
+          32,
+          16,
+          24,
+          16,
+          32,
+          24,
+          16
+        ],
+        "eventTimingWorstMs": 32,
+        "fallbackWorstMs": 52.69999999925494,
+        "fallbackMedianMs": 26.09999999962747,
+        "errors": [],
+        "pass": true
+      }
+    ],
+    "pass": true
+  },
+  "R-45-moves": {
+    "throttle": 6,
+    "levels": [
+      {
+        "level": 1,
+        "windows": 8,
+        "windowsOver250ms": 8,
+        "minFps": 59.74834805944453,
+        "worstFrameMs": 33.29999999999927,
+        "windowsDetail": [
+          {
+            "startMs": 147.7000000011176,
+            "ms": 322.40000000037253,
+            "frames": 21,
+            "fps": 60.0,
+            "worstFrameMs": 16.700000000000045
+          },
+          {
+            "startMs": 494.40000000037253,
+            "ms": 625.5,
+            "frames": 39,
+            "fps": 60.0,
+            "worstFrameMs": 16.800000000000068
+          },
+          {
+            "startMs": 1158.6000000014901,
+            "ms": 328.7999999988824,
+            "frames": 21,
+            "fps": 60.017147756501885,
+            "worstFrameMs": 16.700000000000045
+          },
+          {
+            "startMs": 1508.7000000011176,
+            "ms": 629.5,
+            "frames": 39,
+            "fps": 59.99077065066911,
+            "worstFrameMs": 16.799999999999955
+          },
+          {
+            "startMs": 2157.4000000003725,
+            "ms": 329.40000000037253,
+            "frames": 21,
+            "fps": 60.01714775650184,
+            "worstFrameMs": 16.799999999999727
+          },
+          {
+            "startMs": 2508,
+            "ms": 629.2000000011176,
+            "frames": 39,
+            "fps": 60.0,
+            "worstFrameMs": 16.799999999999727
+          },
+          {
+            "startMs": 3158.10000000149,
+            "ms": 329.2999999988824,
+            "frames": 21,
+            "fps": 60.01714775650192,
+            "worstFrameMs": 16.800000000000182
+          },
+          {
+            "startMs": 3508,
+            "ms": 3929.5,
+            "frames": 236,
+            "fps": 59.74834805944453,
+            "worstFrameMs": 33.29999999999927
+          }
+        ],
+        "errors": [],
+        "pass": true
+      },
+      {
+        "level": 2,
+        "windows": 4,
+        "windowsOver250ms": 4,
+        "minFps": 59.99999999999999,
+        "worstFrameMs": 16.800000000000182,
+        "windowsDetail": [
+          {
+            "startMs": 157.5,
+            "ms": 323.0,
+            "frames": 21,
+            "fps": 60.0,
+            "worstFrameMs": 16.700000000000045
+          },
+          {
+            "startMs": 505,
+            "ms": 626.4000000003725,
+            "frames": 39,
+            "fps": 59.99999999999999,
+            "worstFrameMs": 16.799999999999955
+          },
+          {
+            "startMs": 1152.300000000745,
+            "ms": 328.59999999962747,
+            "frames": 21,
+            "fps": 60.017147756501885,
+            "worstFrameMs": 16.700000000000045
+          },
+          {
+            "startMs": 1519.300000000745,
+            "ms": 3928.0999999996275,
+            "frames": 237,
+            "fps": 60.00303812851284,
+            "worstFrameMs": 16.800000000000182
+          }
+        ],
+        "errors": [],
+        "pass": true
+      },
+      {
+        "level": 3,
+        "windows": 6,
+        "windowsOver250ms": 6,
+        "minFps": 59.749860752443155,
+        "worstFrameMs": 33.30000000000018,
+        "windowsDetail": [
+          {
+            "startMs": 159.7000000011176,
+            "ms": 323.5,
+            "frames": 21,
+            "fps": 60.01714775650186,
+            "worstFrameMs": 16.799999999999955
+          },
+          {
+            "startMs": 508.2000000011176,
+            "ms": 626.0999999996275,
+            "frames": 39,
+            "fps": 60.0,
+            "worstFrameMs": 16.799999999999955
+          },
+          {
+            "startMs": 1156.0999999996275,
+            "ms": 327.2000000011176,
+            "frames": 21,
+            "fps": 60.0,
+            "worstFrameMs": 16.799999999999955
+          },
+          {
+            "startMs": 1506,
+            "ms": 627.5,
+            "frames": 39,
+            "fps": 59.99999999999998,
+            "worstFrameMs": 16.800000000000182
+          },
+          {
+            "startMs": 2171.9000000003725,
+            "ms": 328.69999999925494,
+            "frames": 21,
+            "fps": 60.0,
+            "worstFrameMs": 16.800000000000182
+          },
+          {
+            "startMs": 2522.0999999996275,
+            "ms": 3928.0,
+            "frames": 236,
+            "fps": 59.749860752443155,
+            "worstFrameMs": 33.30000000000018
+          }
+        ],
+        "errors": [],
+        "pass": true
+      },
+      {
+        "level": 4,
+        "windows": 8,
+        "windowsOver250ms": 8,
+        "minFps": 60.0,
+        "worstFrameMs": 16.800000000000182,
+        "windowsDetail": [
+          {
+            "startMs": 163.59999999962747,
+            "ms": 321.80000000074506,
+            "frames": 21,
+            "fps": 60.0,
+            "worstFrameMs": 16.700000000000045
+          },
+          {
+            "startMs": 509.09999999962747,
+            "ms": 626.0999999996275,
+            "frames": 39,
+            "fps": 60.0,
+            "worstFrameMs": 16.800000000000068
+          },
+          {
+            "startMs": 1156.5999999996275,
+            "ms": 328.5,
+            "frames": 21,
+            "fps": 60.0,
+            "worstFrameMs": 16.800000000000182
+          },
+          {
+            "startMs": 1524.4000000003725,
+            "ms": 628.1999999992549,
+            "frames": 39,
+            "fps": 60.00000000000002,
+            "worstFrameMs": 16.700000000000273
+          },
+          {
+            "startMs": 2172.7999999988824,
+            "ms": 329.40000000037253,
+            "frames": 21,
+            "fps": 60.0,
+            "worstFrameMs": 16.800000000000182
+          },
+          {
+            "startMs": 2524.2999999988824,
+            "ms": 628.8000000007451,
+            "frames": 39,
+            "fps": 60.00923218956761,
+            "worstFrameMs": 16.799999999999727
+          },
+          {
+            "startMs": 3189.699999999255,
+            "ms": 329.0,
+            "frames": 21,
+            "fps": 60.0,
+            "worstFrameMs": 16.799999999999727
+          },
+          {
+            "startMs": 3557.2999999988824,
+            "ms": 3928.2000000011176,
+            "frames": 237,
+            "fps": 60.00151902579812,
+            "worstFrameMs": 16.800000000000182
+          }
+        ],
+        "errors": [],
+        "pass": true
+      },
+      {
+        "level": 5,
+        "windows": 8,
+        "windowsOver250ms": 8,
+        "minFps": 59.49668337637349,
+        "worstFrameMs": 33.30000000000018,
+        "windowsDetail": [
+          {
+            "startMs": 141.5,
+            "ms": 323.90000000037253,
+            "frames": 21,
+            "fps": 60.01714775650186,
+            "worstFrameMs": 16.799999999999983
+          },
+          {
+            "startMs": 489.7999999988824,
+            "ms": 626.0,
+            "frames": 39,
+            "fps": 60.0,
+            "worstFrameMs": 16.800000000000182
+          },
+          {
+            "startMs": 1138.199999999255,
+            "ms": 327.2000000011176,
+            "frames": 21,
+            "fps": 60.0,
+            "worstFrameMs": 16.700000000000045
+          },
+          {
+            "startMs": 1488.699999999255,
+            "ms": 627.2000000011176,
+            "frames": 39,
+            "fps": 60.00923218956763,
+            "worstFrameMs": 16.799999999999955
+          },
+          {
+            "startMs": 2136.7999999988824,
+            "ms": 328.90000000037253,
+            "frames": 21,
+            "fps": 59.98286203941732,
+            "worstFrameMs": 16.800000000000182
+          },
+          {
+            "startMs": 2488,
+            "ms": 627.5999999996275,
+            "frames": 39,
+            "fps": 60.00923218956761,
+            "worstFrameMs": 16.800000000000182
+          },
+          {
+            "startMs": 3136.9000000003725,
+            "ms": 328.59999999962747,
+            "frames": 21,
+            "fps": 60.0,
+            "worstFrameMs": 16.800000000000182
+          },
+          {
+            "startMs": 3488.7999999988824,
+            "ms": 3927.7000000011176,
+            "frames": 235,
+            "fps": 59.49668337637349,
+            "worstFrameMs": 33.30000000000018
+          }
+        ],
+        "errors": [],
+        "pass": true
+      },
+      {
+        "level": 6,
+        "windows": 14,
+        "windowsOver250ms": 14,
+        "minFps": 59.98286203941724,
+        "worstFrameMs": 16.80000000000109,
+        "windowsDetail": [
+          {
+            "startMs": 146.90000000037253,
+            "ms": 323.0,
+            "frames": 21,
+            "fps": 60.0,
+            "worstFrameMs": 16.700000000000017
+          },
+          {
+            "startMs": 494.90000000037253,
+            "ms": 624.8999999985099,
+            "frames": 39,
+            "fps": 60.0,
+            "worstFrameMs": 16.700000000000045
+          },
+          {
+            "startMs": 1139.9000000003725,
+            "ms": 329.59999999962747,
+            "frames": 21,
+            "fps": 60.0,
+            "worstFrameMs": 16.799999999999955
+          },
+          {
+            "startMs": 1507.2999999988824,
+            "ms": 627.9000000003725,
+            "frames": 39,
+            "fps": 60.0,
+            "worstFrameMs": 16.799999999999955
+          },
+          {
+            "startMs": 2173.7999999988824,
+            "ms": 328.90000000037253,
+            "frames": 21,
+            "fps": 59.98286203941724,
+            "worstFrameMs": 16.800000000000182
+          },
+          {
+            "startMs": 2540.699999999255,
+            "ms": 629.5999999996275,
+            "frames": 39,
+            "fps": 60.0,
+            "worstFrameMs": 16.800000000000182
+          },
+          {
+            "startMs": 3192.199999999255,
+            "ms": 328.0,
+            "frames": 21,
+            "fps": 60.01714775650184,
+            "worstFrameMs": 16.700000000000273
+          },
+          {
+            "startMs": 3541.9000000003725,
+            "ms": 627.3999999985099,
+            "frames": 39,
+            "fps": 59.99077065066918,
+            "worstFrameMs": 16.800000000000182
+          },
+          {
+            "startMs": 4207.5999999996275,
+            "ms": 327.80000000074506,
+            "frames": 21,
+            "fps": 60.01714775650192,
+            "worstFrameMs": 16.699999999999818
+          },
+          {
+            "startMs": 4558.799999998882,
+            "ms": 627.8000000007451,
+            "frames": 39,
+            "fps": 59.99077065066909,
+            "worstFrameMs": 16.800000000000182
+          },
+          {
+            "startMs": 5224.199999999255,
+            "ms": 329.0,
+            "frames": 21,
+            "fps": 60.0,
+            "worstFrameMs": 16.800000000000182
+          },
+          {
+            "startMs": 5574.5999999996275,
+            "ms": 627.9000000003725,
+            "frames": 39,
+            "fps": 60.0,
+            "worstFrameMs": 16.800000000000182
+          },
+          {
+            "startMs": 6224,
+            "ms": 329.09999999962747,
+            "frames": 21,
+            "fps": 60.0,
+            "worstFrameMs": 16.700000000000728
+          },
+          {
+            "startMs": 6575.0999999996275,
+            "ms": 3927.0999999996275,
+            "frames": 237,
+            "fps": 60.00303812851285,
+            "worstFrameMs": 16.80000000000109
+          }
+        ],
+        "errors": [],
+        "pass": true
+      },
+      {
+        "level": 7,
+        "windows": 14,
+        "windowsOver250ms": 14,
+        "minFps": 59.748348059444545,
+        "worstFrameMs": 33.29999999999927,
+        "windowsDetail": [
+          {
+            "startMs": 159.59999999962747,
+            "ms": 323.6000000014901,
+            "frames": 21,
+            "fps": 60.01714775650186,
+            "worstFrameMs": 16.700000000000045
+          },
+          {
+            "startMs": 509.30000000074506,
+            "ms": 622.9000000003725,
+            "frames": 39,
+            "fps": 60.0,
+            "worstFrameMs": 16.799999999999955
+          },
+          {
+            "startMs": 1155.0999999996275,
+            "ms": 327.90000000037253,
+            "frames": 21,
+            "fps": 60.0,
+            "worstFrameMs": 16.799999999999955
+          },
+          {
+            "startMs": 1507.7000000011176,
+            "ms": 626.0,
+            "frames": 39,
+            "fps": 59.99999999999998,
+            "worstFrameMs": 16.799999999999955
+          },
+          {
+            "startMs": 2155.800000000745,
+            "ms": 327.09999999962747,
+            "frames": 21,
+            "fps": 60.0,
+            "worstFrameMs": 16.700000000000273
+          },
+          {
+            "startMs": 2507.5,
+            "ms": 626.5,
+            "frames": 39,
+            "fps": 60.0,
+            "worstFrameMs": 16.800000000000182
+          },
+          {
+            "startMs": 3155.2000000011176,
+            "ms": 328.2999999988824,
+            "frames": 21,
+            "fps": 60.01714775650192,
+            "worstFrameMs": 16.700000000000273
+          },
+          {
+            "startMs": 3506.2000000011176,
+            "ms": 626.2999999988824,
+            "frames": 39,
+            "fps": 60.0,
+            "worstFrameMs": 16.800000000000182
+          },
+          {
+            "startMs": 4171.5,
+            "ms": 327.80000000074506,
+            "frames": 21,
+            "fps": 60.0,
+            "worstFrameMs": 16.700000000000728
+          },
+          {
+            "startMs": 4539.200000001118,
+            "ms": 626.7999999988824,
+            "frames": 39,
+            "fps": 60.0,
+            "worstFrameMs": 16.799999999999272
+          },
+          {
+            "startMs": 5188,
+            "ms": 328.30000000074506,
+            "frames": 21,
+            "fps": 60.0,
+            "worstFrameMs": 16.800000000000182
+          },
+          {
+            "startMs": 5539.0999999996275,
+            "ms": 626.9000000003725,
+            "frames": 39,
+            "fps": 60.00923218956766,
+            "worstFrameMs": 16.800000000000182
+          },
+          {
+            "startMs": 6188.0999999996275,
+            "ms": 327.90000000037253,
+            "frames": 21,
+            "fps": 60.0,
+            "worstFrameMs": 16.800000000000182
+          },
+          {
+            "startMs": 6539.300000000745,
+            "ms": 3926.2999999988824,
+            "frames": 236,
+            "fps": 59.748348059444545,
+            "worstFrameMs": 33.29999999999927
+          }
+        ],
+        "errors": [],
+        "pass": true
+      },
+      {
+        "level": 8,
+        "windows": 18,
+        "windowsOver250ms": 18,
+        "minFps": 59.754561841033116,
+        "worstFrameMs": 33.30000000000109,
+        "windowsDetail": [
+          {
+            "startMs": 159.80000000074506,
+            "ms": 323.69999999925494,
+            "frames": 21,
+            "fps": 60.0,
+            "worstFrameMs": 16.80000000000001
+          },
+          {
+            "startMs": 508.30000000074506,
+            "ms": 725.5,
+            "frames": 45,
+            "fps": 60.0,
+            "worstFrameMs": 16.799999999999955
+          },
+          {
+            "startMs": 1255.1000000014901,
+            "ms": 328.09999999962747,
+            "frames": 21,
+            "fps": 60.0,
+            "worstFrameMs": 16.700000000000045
+          },
+          {
+            "startMs": 1606.1000000014901,
+            "ms": 727.5,
+            "frames": 45,
+            "fps": 60.008001066808916,
+            "worstFrameMs": 16.800000000000182
+          },
+          {
+            "startMs": 2371.5,
+            "ms": 328.80000000074506,
+            "frames": 21,
+            "fps": 59.98286203941732,
+            "worstFrameMs": 16.799999999999727
+          },
+          {
+            "startMs": 2742,
+            "ms": 724.5,
+            "frames": 45,
+            "fps": 60.0,
+            "worstFrameMs": 16.800000000000182
+          },
+          {
+            "startMs": 3504.9000000003725,
+            "ms": 329.09999999962747,
+            "frames": 21,
+            "fps": 60.0,
+            "worstFrameMs": 16.799999999999727
+          },
+          {
+            "startMs": 3856,
+            "ms": 727.1000000014901,
+            "frames": 45,
+            "fps": 60.00800106680886,
+            "worstFrameMs": 16.800000000000182
+          },
+          {
+            "startMs": 4622,
+            "ms": 327.7000000011176,
+            "frames": 21,
+            "fps": 60.0,
+            "worstFrameMs": 16.700000000000728
+          },
+          {
+            "startMs": 4973.10000000149,
+            "ms": 727.2999999988824,
+            "frames": 45,
+            "fps": 60.0,
+            "worstFrameMs": 16.800000000000182
+          },
+          {
+            "startMs": 5739.9000000003725,
+            "ms": 326.5,
+            "frames": 21,
+            "fps": 60.0,
+            "worstFrameMs": 16.800000000000182
+          },
+          {
+            "startMs": 6090.4000000003725,
+            "ms": 726.0999999996275,
+            "frames": 45,
+            "fps": 60.0,
+            "worstFrameMs": 16.800000000000182
+          },
+          {
+            "startMs": 6855.200000001118,
+            "ms": 328.0,
+            "frames": 21,
+            "fps": 59.98286203941724,
+            "worstFrameMs": 16.800000000000182
+          },
+          {
+            "startMs": 7207.800000000745,
+            "ms": 725.8000000007451,
+            "frames": 45,
+            "fps": 60.00800106680894,
+            "worstFrameMs": 16.800000000000182
+          },
+          {
+            "startMs": 7953.200000001118,
+            "ms": 329.2999999988824,
+            "frames": 21,
+            "fps": 60.0,
+            "worstFrameMs": 16.700000000000728
+          },
+          {
+            "startMs": 8322,
+            "ms": 728.2000000011176,
+            "frames": 45,
+            "fps": 60.0,
+            "worstFrameMs": 16.80000000000109
+          },
+          {
+            "startMs": 9089.900000000373,
+            "ms": 326.59999999962747,
+            "frames": 21,
+            "fps": 60.017147756501615,
+            "worstFrameMs": 16.700000000000728
+          },
+          {
+            "startMs": 9438.5,
+            "ms": 4027.7000000011176,
+            "frames": 242,
+            "fps": 59.754561841033116,
+            "worstFrameMs": 33.30000000000109
+          }
+        ],
+        "errors": [],
+        "pass": true
+      }
+    ],
+    "pass": true
+  },
+  "R-45-rapid-win": {
+    "throttle": 20,
+    "level": 8,
+    "moves": 9,
+    "tapsSentSeconds": 3.2147920000006707,
+    "states": [
+      "holding",
+      "holding",
+      "holding",
+      "bud",
+      "holding",
+      "holding",
+      "holding",
+      "holding",
+      "holding",
+      "holding"
+    ],
+    "holding": 9,
+    "marks": 1,
+    "pass": true,
+    "errors": []
+  },
+  "R-45-celebration": {
+    "level": 8,
+    "throttle": 6,
+    "celebrationMs": 2492.199999999255,
+    "frames": 150,
+    "meanFps": 60.002400096003846,
+    "minFps250ms": 60.0,
+    "windows250": 9,
+    "worstFrameMs": 16.80000000000109,
+    "errors": [],
+    "pass": true
+  },
+  "R-45-hint": {
+    "level": 8,
+    "throttle": 6,
+    "pulseFrames": 176,
+    "pulseMinFps250ms": 60.0,
+    "pulseWorstFrameMs": 16.800000000000182,
+    "afterOrigin": "destination",
+    "glideFrames": 62,
+    "glideMinFps250ms": 60.0,
+    "glideWorstFrameMs": 16.800000000000182,
+    "errors": [],
+    "pass": true
+  },
+  "pass": true
+}

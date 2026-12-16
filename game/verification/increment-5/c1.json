@@ -1,0 +1,478 @@
+{
+  "date": "2026-12-08T17:56:26.818Z",
+  "file": "file:///Users/eduardoduarte/Projects/personal/pentalfa/.claude/worktrees/peaceful-bun-7d8666/game/dist/pentalfa.html",
+  "scenarios": [
+    {
+      "name": "open-every-card 960x600",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [],
+      "errors": []
+    },
+    {
+      "name": "inert-touches 960x600",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [],
+      "errors": []
+    },
+    {
+      "name": "move-level-1 960x600",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [
+        "step 3: air",
+        "step 5: air",
+        "step 8: air",
+        "step 10: air",
+        "step 23: air",
+        "step 30: air"
+      ],
+      "errors": []
+    },
+    {
+      "name": "win-L1 960x600",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [],
+      "errors": []
+    },
+    {
+      "name": "win-L2 960x600",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [],
+      "errors": []
+    },
+    {
+      "name": "win-L3 960x600",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [],
+      "errors": []
+    },
+    {
+      "name": "win-L4 960x600",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [],
+      "errors": []
+    },
+    {
+      "name": "win-L5 960x600",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [],
+      "errors": []
+    },
+    {
+      "name": "win-L6 960x600",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [],
+      "errors": []
+    },
+    {
+      "name": "win-L7 960x600",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [],
+      "errors": []
+    },
+    {
+      "name": "win-L8 960x600",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [],
+      "errors": []
+    },
+    {
+      "name": "stuck-undo-start-over 960x600",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [
+        "step 15: air",
+        "step 19: air"
+      ],
+      "errors": []
+    },
+    {
+      "name": "hints-level-1 960x600",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [
+        "step 5: air",
+        "step 33: air"
+      ],
+      "errors": []
+    },
+    {
+      "name": "rotate 960x600",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [],
+      "errors": []
+    },
+    {
+      "name": "open-every-card 600x960",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [],
+      "errors": []
+    },
+    {
+      "name": "inert-touches 600x960",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [],
+      "errors": []
+    },
+    {
+      "name": "move-level-1 600x960",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [
+        "step 3: air",
+        "step 5: air",
+        "step 8: air",
+        "step 10: air",
+        "step 23: air",
+        "step 30: air"
+      ],
+      "errors": []
+    },
+    {
+      "name": "win-L1 600x960",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [],
+      "errors": []
+    },
+    {
+      "name": "win-L2 600x960",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [],
+      "errors": []
+    },
+    {
+      "name": "win-L3 600x960",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [],
+      "errors": []
+    },
+    {
+      "name": "win-L4 600x960",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [],
+      "errors": []
+    },
+    {
+      "name": "win-L5 600x960",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [],
+      "errors": []
+    },
+    {
+      "name": "win-L6 600x960",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [],
+      "errors": []
+    },
+    {
+      "name": "win-L7 600x960",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [],
+      "errors": []
+    },
+    {
+      "name": "win-L8 600x960",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [],
+      "errors": []
+    },
+    {
+      "name": "stuck-undo-start-over 600x960",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [
+        "step 15: air",
+        "step 19: air"
+      ],
+      "errors": []
+    },
+    {
+      "name": "hints-level-1 600x960",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [
+        "step 5: air",
+        "step 33: air"
+      ],
+      "errors": []
+    },
+    {
+      "name": "rotate 600x960",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [],
+      "errors": []
+    },
+    {
+      "name": "open-every-card 960x470",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [],
+      "errors": []
+    },
+    {
+      "name": "inert-touches 960x470",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [],
+      "errors": []
+    },
+    {
+      "name": "move-level-1 960x470",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [
+        "step 3: air",
+        "step 5: air",
+        "step 8: air",
+        "step 10: air",
+        "step 23: air",
+        "step 30: air"
+      ],
+      "errors": []
+    },
+    {
+      "name": "win-L1 960x470",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [],
+      "errors": []
+    },
+    {
+      "name": "win-L2 960x470",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [],
+      "errors": []
+    },
+    {
+      "name": "win-L3 960x470",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [],
+      "errors": []
+    },
+    {
+      "name": "win-L4 960x470",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [],
+      "errors": []
+    },
+    {
+      "name": "win-L5 960x470",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [],
+      "errors": []
+    },
+    {
+      "name": "win-L6 960x470",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [],
+      "errors": []
+    },
+    {
+      "name": "win-L7 960x470",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [],
+      "errors": []
+    },
+    {
+      "name": "win-L8 960x470",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [],
+      "errors": []
+    },
+    {
+      "name": "stuck-undo-start-over 960x470",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [
+        "step 15: air",
+        "step 19: air"
+      ],
+      "errors": []
+    },
+    {
+      "name": "hints-level-1 960x470",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [
+        "step 5: air",
+        "step 33: air"
+      ],
+      "errors": []
+    },
+    {
+      "name": "rotate 960x470",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [],
+      "errors": []
+    },
+    {
+      "name": "open-every-card 600x830",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [],
+      "errors": []
+    },
+    {
+      "name": "inert-touches 600x830",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [],
+      "errors": []
+    },
+    {
+      "name": "move-level-1 600x830",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [
+        "step 3: air",
+        "step 5: air",
+        "step 8: air",
+        "step 10: air",
+        "step 23: air",
+        "step 30: air"
+      ],
+      "errors": []
+    },
+    {
+      "name": "win-L1 600x830",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [],
+      "errors": []
+    },
+    {
+      "name": "win-L2 600x830",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [],
+      "errors": []
+    },
+    {
+      "name": "win-L3 600x830",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [],
+      "errors": []
+    },
+    {
+      "name": "win-L4 600x830",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [],
+      "errors": []
+    },
+    {
+      "name": "win-L5 600x830",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [],
+      "errors": []
+    },
+    {
+      "name": "win-L6 600x830",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [],
+      "errors": []
+    },
+    {
+      "name": "win-L7 600x830",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [],
+      "errors": []
+    },
+    {
+      "name": "win-L8 600x830",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [],
+      "errors": []
+    },
+    {
+      "name": "stuck-undo-start-over 600x830",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [
+        "step 15: air",
+        "step 19: air"
+      ],
+      "errors": []
+    },
+    {
+      "name": "hints-level-1 600x830",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [
+        "step 5: air",
+        "step 33: air"
+      ],
+      "errors": []
+    },
+    {
+      "name": "rotate 600x830",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [],
+      "errors": []
+    },
+    {
+      "name": "bars 960x600",
+      "ok": true,
+      "failures": [],
+      "timingOnly": [],
+      "errors": []
+    }
+  ],
+  "ok": true,
+  "browser": "HeadlessChrome/74.0.3729.0",
+  "protocol": "1.3",
+  "browserGetVersion": "HeadlessChrome/74.0.3729.0 (protocol 1.3, @d4a8972e30b604f090aeda5dfff68386ae656267)",
+  "lift": {
+    "log": [
+      "pushState",
+      "requestFullscreen active=true",
+      "requestFullscreen active=false",
+      "rejected: TypeError",
+      "control rejected: TypeError"
+    ],
+    "fullscreen": false,
+    "screen": "level",
+    "audio": "running",
+    "historyLength": 3,
+    "activationLapsedAfterMs": 5050,
+    "activationAtLift": true,
+    "ok": true
+  },
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 26_7_3) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/74.0.3729.0 Safari/537.36"
+}

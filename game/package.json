@@ -1,0 +1,14 @@
+{
+  "name": "pentalfa-kids",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Pentalfa Kids: the single-file game built from specs/",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test \"test/unit/*.test.js\""
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

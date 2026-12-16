@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pentalfa</title>
+<!-- Stage-3 mockup of S-02-level.md: a static sketch, not the implementation. Choose a state with
+     the URL hash, e.g. #s=play-origin, and add &rm=1 for reduced motion. States are listed in SCEN
+     below and in the screen document. Self-contained: no network. -->
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#BFE0A0}svg{display:block}</style>
+</head>
+<body>
+<script>
+/* Shared drawing code for the stage-3 mockups. Sketch, not implementation. */
+var C = {
+  grass: '#BFE0A0', trail: '#7A4A1E', sand: '#F6EBC8', bud: '#C8235F', ink: '#3A0F22',
+  petal: '#FFFFFF', center: '#F2B705', red: '#D3212C', black: '#1B1B1B', wilt: '#7A5A60',
+  btn: '#FFF4D6', btnline: '#4A2F12', reset: '#46523F', sun: '#FFC21A', sunline: '#6B3A12',
+  card: '#EAF5D9', leaf: '#3F7A2E', wing: '#E9EEF2'
+};
+var NS = 'http://www.w3.org/2000/svg';
+
+/* ---------- boards: points in unit coordinates, lines as point sequences ---------- */
+function ring(n, r, start) {
+  var p = [];
+  for (var k = 0; k < n; k++) {
+    var a = (start + 360 * k / n) * Math.PI / 180;
+    p.push([r * Math.cos(a), -r * Math.sin(a)]);
+  }
+  return p;
+}
+function inter(a, b, c, d) {
+  var x1 = a[0], y1 = a[1], x2 = b[0], y2 = b[1], x3 = c[0], y3 = c[1], x4 = d[0], y4 = d[1];
+  var den = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4);
+  var t = ((x1 - x3) * (y3 - y4) - (y1 - y3) * (x3 - x4)) / den;
+  return [x1 + t * (x2 - x1), y1 + t * (y2 - y1)];
+}
+function sides(n, step) {
+  var l = [];
+  for (var i = 0; i < n; i++) l.push([i, (i + step) % n]);
+  return l;
+}
+var BOARDS = {
+  1: { name: 'linha', rule: 'slide', pts: [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0]], lines: [[0, 1, 2, 3, 4]] },
+  2: { name: 'triângulo', rule: 'slide', pts: ring(3, 1, 90), lines: sides(3, 1) },
+  3: { name: 'quadrado', rule: 'slide', pts: ring(4, 1, 45), lines: sides(4, 1) },
+  4: { name: 'pentágono', rule: 'slide', pts: ring(5, 1, 90), lines: sides(5, 1) },
+  5: { name: 'estrela de cinco pontas', rule: 'slide', pts: ring(5, 1, 90), lines: sides(5, 2) },
+  6: { name: 'círculo', rule: 'slide', pts: ring(8, 1, 90), lines: [], circle: true },
+  7: { name: 'estrela de oito pontas', rule: 'slide', pts: ring(8, 1, 90), lines: sides(8, 3) },
+  8: { name: 'pentalfa', rule: 'jump', pts: null, lines: null }
+};
+(function () {
+  // tools/boards.py numbering: tips T0..T4 are 0..4, intersections I0..I4 are 5..9,
+  // line k = T_k, I_k, I_{k+1}, T_{k+2}; I_k lies on lines k-1 and k.
+  var T = ring(5, 1, 90), pts = T.slice(), lines = [];
+  for (var k = 0; k < 5; k++) {
+    var lk = [T[k], T[(k + 2) % 5]], lp = [T[(k + 4) % 5], T[(k + 1) % 5]];
+    pts[5 + k] = inter(lk[0], lk[1], lp[0], lp[1]);
+  }
+  for (k = 0; k < 5; k++) lines.push([k, 5 + k, 5 + (k + 1) % 5, (k + 2) % 5]);
+  BOARDS[8].pts = pts; BOARDS[8].lines = lines;
+})();
+
+/* ---------- svg helpers ---------- */
+function el(tag, attrs, parent) {
+  var e = document.createElementNS(NS, tag);
+  for (var k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function g(parent, tx, ty, s, rot) {
+  return el('g', { transform: 'translate(' + tx + ' ' + ty + ')' + (rot ? ' rotate(' + rot + ')' : '') + (s ? ' scale(' + s + ')' : '') }, parent);
+}
+
+/* ---------- pieces ---------- */
+// Flower bed: the point itself. Radius 30 at scale 1.
+function bed(p, x, y, s) {
+  var q = g(p, x, y, s);
+  el('circle', { cx: 0, cy: 0, r: 30, fill: C.sand, stroke: C.trail, 'stroke-width': 3 }, q);
+  return q;
+}
+// Closed bud: free point.
+function bud(p, x, y, s, wilted) {
+  var q = g(p, x, y, s, wilted ? 0 : 0);
+  if (wilted) {
+    // the bud of a free point, drooping: the stem bends over and the faded bud hangs head-down
+    el('path', { d: 'M-4 18 C-4 4 0 -10 12 -12', fill: 'none', stroke: '#6E5A52', 'stroke-width': 4, 'stroke-linecap': 'round' }, q);
+    el('path', { d: 'M-4 12 C-12 10 -16 14 -18 20', fill: 'none', stroke: '#6E5A52', 'stroke-width': 3, 'stroke-linecap': 'round' }, q);
+    var h = el('g', { transform: 'translate(12 -12) rotate(160) translate(0 -7)' }, q);
+    el('path', { d: 'M0 -16 C9 -10 11 0 6 7 L-6 7 C-11 0 -9 -10 0 -16 Z', fill: C.wilt, stroke: C.ink, 'stroke-width': 2 }, h);
+    el('path', { d: 'M-7 6 C-9 12 -4 14 0 10 C4 14 9 12 7 6 Z', fill: '#6E5A52', stroke: C.ink, 'stroke-width': 1.5 }, h);
+    return q;
+  }
+  el('path', { d: 'M0 16 L0 6', stroke: C.leaf, 'stroke-width': 4, 'stroke-linecap': 'round' }, q);
+  el('path', { d: 'M0 -16 C9 -10 11 0 6 7 L-6 7 C-11 0 -9 -10 0 -16 Z', fill: C.bud, stroke: C.ink, 'stroke-width': 2 }, q);
+  el('path', { d: 'M-7 6 C-9 12 -4 14 0 10 C4 14 9 12 7 6 Z', fill: C.leaf, stroke: C.ink, 'stroke-width': 1.5 }, q);
+  return q;
+}
+// Open flower: lit destination. Bigger than the bed.
+function flower(p, x, y, s) {
+  var q = g(p, x, y, s);
+  for (var k = 0; k < 6; k++) {
+    var a = k * 60;
+    el('ellipse', { cx: 0, cy: -20, rx: 11, ry: 17, transform: 'rotate(' + a + ')', fill: C.petal, stroke: C.ink, 'stroke-width': 2.5 }, q);
+  }
+  el('circle', { cx: 0, cy: 0, r: 11, fill: C.center, stroke: C.ink, 'stroke-width': 2.5 }, q);
+  return q;
+}
+// Ladybug, facing up. open=true: chosen origin (wings spread).
+function ladybug(p, x, y, s, open, rot) {
+  var q = g(p, x, y, s, rot);
+  if (open) {
+    el('ellipse', { cx: -14, cy: 6, rx: 7, ry: 15, transform: 'rotate(-28 -14 6)', fill: C.wing, stroke: C.ink, 'stroke-width': 1.5, opacity: 0.95 }, q);
+    el('ellipse', { cx: 14, cy: 6, rx: 7, ry: 15, transform: 'rotate(28 14 6)', fill: C.wing, stroke: C.ink, 'stroke-width': 1.5, opacity: 0.95 }, q);
+  }
+  el('circle', { cx: 0, cy: -15, r: 8, fill: C.black }, q);
+  el('circle', { cx: -3.5, cy: -18, r: 2, fill: '#fff' }, q);
+  el('circle', { cx: 3.5, cy: -18, r: 2, fill: '#fff' }, q);
+  el('path', { d: 'M-3 -22 C-6 -28 -9 -29 -11 -28 M3 -22 C6 -28 9 -29 11 -28', fill: 'none', stroke: C.black, 'stroke-width': 2, 'stroke-linecap': 'round' }, q);
+  if (open) {
+    // elytra lifted outward from the head
+    el('path', { d: 'M-1 -9 C-14 -12 -30 -2 -26 16 C-20 10 -10 2 -1 -9 Z', fill: C.red, stroke: C.black, 'stroke-width': 2 }, q);
+    el('path', { d: 'M1 -9 C14 -12 30 -2 26 16 C20 10 10 2 1 -9 Z', fill: C.red, stroke: C.black, 'stroke-width': 2 }, q);
+    el('circle', { cx: -16, cy: 2, r: 3, fill: C.black }, q);
+    el('circle', { cx: 16, cy: 2, r: 3, fill: C.black }, q);
+    el('ellipse', { cx: 0, cy: 4, rx: 7, ry: 12, fill: C.black }, q);
+  } else {
+    el('ellipse', { cx: 0, cy: 3, rx: 15, ry: 17, fill: C.red, stroke: C.black, 'stroke-width': 2 }, q);
+    el('path', { d: 'M0 -13 L0 20', stroke: C.black, 'stroke-width': 2 }, q);
+    [[-7, -3], [7, -3], [-8, 9], [8, 9], [-3, 15], [3, 15]].forEach(function (d) {
+      el('circle', { cx: d[0], cy: d[1], r: 3, fill: C.black }, q);
+    });
+  }
+  return q;
+}
+// Pointing hand (the hint). Fingertip at (0,0), hand below-right.
+function hand(p, x, y, s, rot) {
+  var q = g(p, x, y, s, rot === undefined ? -20 : rot);
+  el('path', {
+    d: 'M-6 2 C-6 -2 6 -2 6 2 L6 26 C10 22 18 22 20 28 C24 26 30 28 31 34 C35 33 40 36 40 42 L40 58 C40 70 30 78 18 78 L6 78 C-6 78 -14 70 -18 60 L-26 42 C-28 36 -22 32 -16 36 L-6 46 Z',
+    fill: '#fff', stroke: '#2B1B0E', 'stroke-width': 3.5, 'stroke-linejoin': 'round'
+  }, q);
+  el('path', { d: 'M20 28 L20 40 M31 34 L31 44', stroke: '#2B1B0E', 'stroke-width': 2.5, 'stroke-linecap': 'round' }, q);
+  return q;
+}
+// Concentric rings: a pulse caught at its widest (static frame of a motion).
+function ring2(p, x, y, r) {
+  el('circle', { cx: x, cy: y, r: r, fill: 'none', stroke: C.ink, 'stroke-width': 9 }, p);
+  el('circle', { cx: x, cy: y, r: r, fill: 'none', stroke: '#fff', 'stroke-width': 4 }, p);
+}
+function pulse(p, x, y, r) {
+  ring2(p, x, y, r);
+  el('circle', { cx: x, cy: y, r: r + 12, fill: 'none', stroke: C.ink, 'stroke-width': 3, opacity: 0.45 }, p);
+}
+function shakeLines(p, x, y, r) {
+  ['M' + (x - r - 8) + ' ' + (y - 16) + ' q-9 16 0 32', 'M' + (x - r - 20) + ' ' + (y - 10) + ' q-6 10 0 20',
+    'M' + (x + r + 8) + ' ' + (y - 16) + ' q9 16 0 32', 'M' + (x + r + 20) + ' ' + (y - 10) + ' q6 10 0 20'].forEach(function (d) {
+      el('path', { d: d, fill: 'none', stroke: C.ink, 'stroke-width': 4.5, 'stroke-linecap': 'round' }, p);
+    });
+}
+// Sunflower: the win mark.
+function sunflower(p, x, y, s) {
+  var q = g(p, x, y, s);
+  for (var k = 0; k < 12; k++) {
+    el('ellipse', { cx: 0, cy: -19, rx: 6.5, ry: 12, transform: 'rotate(' + (k * 30) + ')', fill: C.sun, stroke: C.sunline, 'stroke-width': 2 }, q);
+  }
+  el('circle', { cx: 0, cy: 0, r: 11, fill: C.sunline, stroke: C.sunline, 'stroke-width': 2 }, q);
+  el('circle', { cx: -3, cy: -3, r: 2, fill: '#A0662A' }, q);
+  el('circle', { cx: 4, cy: 2, r: 2, fill: '#A0662A' }, q);
+  return q;
+}
+
+/* ---------- control icons, drawn in a 88×88 button centred at (0,0) ---------- */
+function button(p, x, y, shape, opts) {
+  opts = opts || {};
+  // a swing pivots above the button, like a hanging sign
+  var q = el('g', { transform: 'translate(' + x + ' ' + y + ')' + (opts.rot ? ' rotate(' + opts.rot + ' 0 -60)' : '') + (opts.scale ? ' scale(' + opts.scale + ')' : '') }, p);
+  var sw = opts.thick ? 8 : 4;
+  if (shape === 'round') el('circle', { cx: 0, cy: 0, r: 42, fill: C.btn, stroke: C.btnline, 'stroke-width': sw }, q);
+  else el('rect', { x: -40, y: -40, width: 80, height: 80, rx: 14, fill: C.btn, stroke: C.btnline, 'stroke-width': sw }, q);
+  return q;
+}
+function iconHouse(q) {
+  el('path', { d: 'M-22 -2 L0 -22 L22 -2 M-16 -6 L-16 20 L16 20 L16 -6', fill: 'none', stroke: C.btnline, 'stroke-width': 6, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, q);
+  el('rect', { x: -5, y: 6, width: 10, height: 14, fill: C.btnline }, q);
+}
+function iconUndo(q) {
+  el('path', { d: 'M-14 -10 L12 -10 C24 -10 24 18 12 18 L-4 18', fill: 'none', stroke: C.btnline, 'stroke-width': 7, 'stroke-linecap': 'round' }, q);
+  el('path', { d: 'M-22 -10 L-8 -22 L-8 2 Z', fill: C.btnline, stroke: C.btnline, 'stroke-width': 3, 'stroke-linejoin': 'round' }, q);
+}
+function iconBroom(q) {
+  el('path', { d: 'M18 -26 L2 4', stroke: C.btnline, 'stroke-width': 6, 'stroke-linecap': 'round' }, q);
+  el('path', { d: 'M-6 0 L10 8 L4 26 L-22 14 Z', fill: C.btnline, stroke: C.btnline, 'stroke-width': 3, 'stroke-linejoin': 'round' }, q);
+  el('path', { d: 'M-12 10 L-16 22 M-4 14 L-8 25 M4 17 L0 27', stroke: C.btn, 'stroke-width': 2.5 }, q);
+}
+function iconHand(q) { hand(q, -12, -27, 0.58); }
+function iconReset(p, x, y) {
+  var q = g(p, x, y);
+  el('path', { d: 'M16 -10 A18 18 0 1 0 18 6', fill: 'none', stroke: C.reset, 'stroke-width': 5, 'stroke-linecap': 'round' }, q);
+  el('path', { d: 'M8 -16 L20 -14 L18 -2 Z', fill: C.reset, stroke: C.reset, 'stroke-width': 2, 'stroke-linejoin': 'round' }, q);
+  return q;
+}
+
+/* ---------- board drawing ---------- */
+// Fit a board's points into rect (x, y, w, h), keeping `pad` from the edges. Returns screen points.
+function fit(board, x, y, w, h, pad) {
+  var xs = board.pts.map(function (p) { return p[0]; }), ys = board.pts.map(function (p) { return p[1]; });
+  var minx = Math.min.apply(0, xs), maxx = Math.max.apply(0, xs), miny = Math.min.apply(0, ys), maxy = Math.max.apply(0, ys);
+  var bw = maxx - minx, bh = maxy - miny;
+  var s = bh > 0 ? Math.min((w - 2 * pad) / bw, (h - 2 * pad) / bh) : (w - 2 * pad) / bw;
+  var ox = x + (w - bw * s) / 2 - minx * s, oy = y + (h - bh * s) / 2 - miny * s;
+  return { s: s, pts: board.pts.map(function (p) { return [ox + p[0] * s, oy + p[1] * s]; }), cx: ox + (minx + maxx) / 2 * s, cy: oy + (miny + maxy) / 2 * s, r: s };
+}
+function drawTrails(p, board, F, width) {
+  var tg = el('g', {}, p);
+  if (board.circle) {
+    el('circle', { cx: F.cx, cy: F.cy, r: F.r, fill: 'none', stroke: C.trail, 'stroke-width': width, 'stroke-linecap': 'round' }, tg);
+    return;
+  }
+  board.lines.forEach(function (l) {
+    var a = F.pts[l[0]], b = F.pts[l[l.length - 1]];
+    el('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: C.trail, 'stroke-width': width, 'stroke-linecap': 'round' }, tg);
+  });
+}
+
+/* S-02 level screen mockup. Pick a scenario with the URL hash: #s=<scenario>&rm=1 */
+var SCEN = {
+  'play-empty': { level: 8, occ: [] },
+  'play-origin-first': { level: 8, occ: [], origin: 0 },
+  'play-origin': { level: 8, occ: [0, 3, 6, 9], origin: 2 },
+  'play-under-way': { level: 8, occ: [0, 3, 6, 9] },
+  'play-under-way-1': { level: 1, occ: [2] },
+  'play-origin-1': { level: 1, occ: [2], origin: 1 },
+  'placing-1': { level: 1, occ: [2], origin: 1, placing: true },
+  'play-stuck': { level: 1, occ: [0, 2, 3], stuck: true },
+  'play-stuck-8': { level: 8, occ: [1, 4, 5, 6, 8, 9], stuck: true },
+  'play-stuck-later': { level: 1, occ: [0, 2, 3], stuck: true, wiltOver: true },
+  'play-celebration': { level: 8, occ: [0, 1, 2, 3, 4, 5, 6, 8, 9], celebrate: true },
+  'moving': { level: 8, occ: [0, 3, 6, 8, 9], move: [2, 8] },
+  'moving-1': { level: 1, occ: [2, 0], move: [1, 0] },
+  'moving-win': { level: 8, occ: [0, 1, 2, 3, 4, 5, 6, 8, 9], move: [7, 1], winning: true },
+  'not-here': { level: 8, occ: [0, 3, 6, 9], shake: 6 },
+  'not-here-origin': { level: 8, occ: [0, 3, 6, 9], origin: 2, shake: 9 },
+  'hint-move': { level: 8, occ: [0, 3, 6, 9], hint: { o: 7, d: 1 } },
+  'hint-move-empty': { level: 1, occ: [], hint: { o: 0, d: 1 } },
+  'hint-destination': { level: 8, occ: [0, 3, 6, 9], origin: 2, hint: { d: 8 } },
+  'hint-cancel': { level: 8, occ: [0, 3, 6, 9], origin: 1, hint: { cancel: true } },
+  'hint-undo': { level: 8, occ: [2, 3, 4, 8], hint: { undo: true } },
+  'hint-undo-stuck': { level: 1, occ: [0, 2, 3], stuck: true, wiltOver: true, hint: { undo: true } }
+};
+for (var lv = 1; lv <= 8; lv++) SCEN['board-' + lv] = { level: lv, occ: [] };
+
+function reach(board, o, occ) {
+  var n = board.pts.length, out = [], step = board.rule === 'jump' ? 2 : 1;
+  var lines = board.circle ? [{ p: [0, 1, 2, 3, 4, 5, 6, 7], closed: true }] : board.lines.map(function (l) { return { p: l, closed: false }; });
+  lines.forEach(function (L) {
+    var i = L.p.indexOf(o); if (i < 0) return;
+    [i - step, i + step].forEach(function (j) {
+      var q = L.closed ? L.p[(j + L.p.length) % L.p.length] : L.p[j];
+      if (q !== undefined && q !== o && occ.indexOf(q) < 0 && out.indexOf(q) < 0) out.push(q);
+    });
+  });
+  return out;
+}
+function seeded(n) { var x = Math.sin(n) * 10000; return x - Math.floor(x); }
+
+function render() {
+  var q = {}; location.hash.slice(1).split('&').forEach(function (kv) { var a = kv.split('='); q[a[0]] = a[1]; });
+  var sc = SCEN[q.s || 'play-empty'], rm = q.rm === '1';
+  var W = window.innerWidth, H = window.innerHeight, land = W > H;
+  document.body.innerHTML = '';
+  var svg = el('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H }, document.body);
+  el('rect', { x: 0, y: 0, width: W, height: H, fill: C.grass }, svg);
+  var board = BOARDS[sc.level], N = board.pts.length;
+  var area = land ? { x: 112, y: 0, w: W - 224, h: H } : { x: 0, y: 112, w: W, h: H - 224 };
+  var F = fit(board, area.x, area.y, area.w, area.h, 48);
+  var geom = { points: F.pts, cap: 56, controls: [] };
+
+  // reserve
+  var origin = sc.origin, occ = sc.occ.slice();
+  var inReserve = N - 1 - occ.length - (origin !== undefined ? 1 : 0);
+  if (sc.celebrate || sc.winning) inReserve = 0;
+  var rg = el('g', {}, svg);
+  if (land) {
+    el('path', { d: 'M56 118 L56 ' + (H - 16), stroke: '#8A6136', 'stroke-width': 8, 'stroke-linecap': 'round' }, rg);
+    for (var i = 0; i < inReserve; i++) {
+      var col = i % 2, row = Math.floor(i / 2);
+      ladybug(rg, col ? 76 : 36, 146 + row * 46, 0.72, false, col ? 90 : -90);
+    }
+  } else {
+    el('path', { d: 'M16 ' + (H - 56) + ' L' + (W - 232) + ' ' + (H - 56), stroke: '#8A6136', 'stroke-width': 8, 'stroke-linecap': 'round' }, rg);
+    for (i = 0; i < inReserve; i++) ladybug(rg, 36 + i * 40, H - 58, 0.7, false, 0);
+  }
+
+  // board
+  var bg = el('g', {}, svg);
+  drawTrails(bg, board, F, 12);
+  var lit = origin !== undefined ? reach(board, origin, occ) : [];
+  var mv = sc.move, mvFrom = mv && mv[0], mvTo = mv && mv[1];
+  F.pts.forEach(function (p, k) {
+    var shaking = sc.shake === k;
+    var gp = el('g', shaking && !rm ? { transform: 'rotate(-12 ' + p[0] + ' ' + p[1] + ') translate(-6 0)' } : {}, bg);
+    bed(gp, p[0], p[1], 1);
+    if (shaking) el('circle', { cx: p[0], cy: p[1], r: 31, fill: 'none', stroke: C.ink, 'stroke-width': 8 }, gp);
+    var isOcc = occ.indexOf(k) >= 0, arriving = mv && k === mvTo;
+    if (k === origin && !sc.placing) {
+      ladybug(gp, p[0], p[1] - 6, 1.18, true);
+    } else if (k === origin) bud(gp, p[0], p[1], 1);
+    else if (isOcc && !arriving) {
+      if (sc.celebrate) {
+        var hop = !rm && k % 2 === 0;
+        if (hop) el('ellipse', { cx: p[0], cy: p[1] + 18, rx: 14, ry: 4, fill: '#000', opacity: 0.2 }, gp);
+        ladybug(gp, p[0], p[1] - (hop ? 16 : 0), 1, true);
+      } else ladybug(gp, p[0], p[1], 1, false);
+    } else if (arriving) bud(gp, p[0], p[1], 1);
+    else if (lit.indexOf(k) >= 0) flower(gp, p[0], p[1], 1);
+    else bud(gp, p[0], p[1], 1, sc.stuck && !sc.wiltOver);
+  });
+
+  if (sc.placing) {
+    // the ladybug leaves from the last filled slot, which is now the first empty one
+    var from = land ? [inReserve % 2 ? 76 : 36, 146 + Math.floor(inReserve / 2) * 46] : [36 + inReserve * 40, H - 58], to = F.pts[origin];
+    var c1 = [(from[0] + to[0]) / 2, Math.min(from[1], to[1]) - 70];
+    var pt = function (t) { return [(1 - t) * (1 - t) * from[0] + 2 * (1 - t) * t * c1[0] + t * t * to[0], (1 - t) * (1 - t) * from[1] + 2 * (1 - t) * t * c1[1] + t * t * to[1]]; };
+    var mp = pt(0.65); ladybug(bg, mp[0], mp[1], 1.05, true);
+  }
+  // moving piece
+  if (mv) {
+    var a = F.pts[mvFrom], b = F.pts[mvTo], t = 0.5;
+    var mx = a[0] + (b[0] - a[0]) * t, my = a[1] + (b[1] - a[1]) * t;
+    var ang = Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI + 90;
+    if (board.rule === 'jump') {
+      // in flight along an arc over the jumped point, wings open, shadow on the trail below
+      var cx = (a[0] + b[0]) / 2, cy = (a[1] + b[1]) / 2 - (rm ? 60 : 190);
+      var bx = (1 - t) * (1 - t) * a[0] + 2 * (1 - t) * t * cx + t * t * b[0];
+      var by = (1 - t) * (1 - t) * a[1] + 2 * (1 - t) * t * cy + t * t * b[1];
+      var arc = 'M' + a[0] + ' ' + a[1] + ' Q' + cx + ' ' + cy + ' ' + b[0] + ' ' + b[1];
+      el('path', { d: arc, fill: 'none', stroke: C.ink, 'stroke-width': 8, 'stroke-dasharray': '2 13', 'stroke-linecap': 'round' }, bg);
+      el('path', { d: arc, fill: 'none', stroke: '#fff', 'stroke-width': 4, 'stroke-dasharray': '2 13', 'stroke-linecap': 'round' }, bg);
+      el('ellipse', { cx: mx, cy: my + 4, rx: 16, ry: 5, fill: '#000', opacity: 0.25 }, bg);
+      ladybug(bg, bx, by, 1.05, true, 0);
+    } else {
+      for (var d = 0.0; d < t - 0.12; d += 0.1) {
+        el('circle', { cx: a[0] + (b[0] - a[0]) * d, cy: a[1] + (b[1] - a[1]) * d, r: 5, fill: '#fff', stroke: C.ink, 'stroke-width': 2.5 }, bg);
+      }
+      ladybug(bg, mx, my, 1, false, ang);
+    }
+  }
+
+  // celebration petals
+  if (sc.celebrate) {
+    var cols = ['#F48FB1', '#FFD54F', '#FFFFFF', '#CE93D8'];
+    var gxn = 10, gyn = 7;
+    for (i = 0; i < gxn * gyn; i++) {
+      var px = area.x + 20 + ((i % gxn) + seeded(i + 1)) * (area.w - 40) / gxn, py = area.y + 10 + (Math.floor(i / gxn) + seeded(i + 50)) * (area.h - 20) / gyn;
+      el('ellipse', { cx: px, cy: py, rx: 7, ry: 11, transform: 'rotate(' + (seeded(i + 9) * 180) + ' ' + px + ' ' + py + ')', fill: cols[i % 4], stroke: C.ink, 'stroke-width': 1.5, opacity: rm ? 0.85 : 1 }, svg);
+    }
+  }
+
+  // controls
+  var showControls = !sc.celebrate && !sc.winning;
+  var moves = occ.length > 0;
+  if (showControls) {
+    var pos = land ? {
+      house: [56, 56], hint: [W - 56, 56], undo: [W - 56, H - 168], broom: [W - 56, H - 56]
+    } : { house: [56, 56], hint: [W - 56, 56], undo: [W - 168, H - 56], broom: [W - 56, H - 56] };
+    var bh = button(svg, pos.house[0], pos.house[1], 'round'); iconHouse(bh);
+    var bt = button(svg, pos.hint[0], pos.hint[1], 'round'); iconHand(bt);
+    ['house', 'hint'].forEach(function (k) { geom.controls.push([pos[k][0] - 44, pos[k][1] - 44, 88, 88]); });
+    if (moves) {
+      var att = sc.stuck;
+      var bu = button(svg, pos.undo[0], pos.undo[1], 'round', att ? (rm ? { scale: 1.06, thick: true } : { rot: -5 }) : {}); iconUndo(bu);
+      var bb = button(svg, pos.broom[0], pos.broom[1], 'square', att ? (rm ? { scale: 1.06, thick: true } : { rot: 5 }) : {}); iconBroom(bb);
+      ['undo', 'broom'].forEach(function (k) { geom.controls.push([pos[k][0] - 44, pos[k][1] - 44, 88, 88]); });
+    }
+  }
+
+  // hint
+  var h = sc.hint;
+  if (h) {
+    var hg = el('g', {}, svg);
+    var at = function (k) { return F.pts[k]; };
+    if (h.o !== undefined) {
+      var o = at(h.o), dd = at(h.d);
+      if (!rm) { pulse(hg, o[0], o[1], 38); pulse(hg, dd[0], dd[1], 38); }
+      else {
+        ring2(hg, o[0], o[1], 38);
+        ring2(hg, dd[0], dd[1], 38);
+      }
+      hand(hg, o[0] + 4, o[1] + 6, 0.95);
+    } else if (h.d !== undefined) {
+      var d2 = at(h.d);
+      if (!rm) pulse(hg, d2[0], d2[1], 42); else ring2(hg, d2[0], d2[1], 42);
+      hand(hg, d2[0] + 4, d2[1] + 6, 0.95);
+    } else if (h.cancel) {
+      var c2 = at(origin);
+      if (!rm) pulse(hg, c2[0], c2[1], 40); else ring2(hg, c2[0], c2[1], 40);
+      hand(hg, c2[0] + 4, c2[1] + 2, 0.95);
+    } else if (h.undo) {
+      var u = land ? [W - 56, H - 168] : [W - 168, H - 56];
+      if (!rm) { ring2(hg, u[0], u[1], 48); el('circle', { cx: u[0], cy: u[1], r: 54, fill: 'none', stroke: C.ink, 'stroke-width': 2, opacity: 0.4 }, hg); }
+      else ring2(hg, u[0], u[1], 48);
+      if (land) hand(hg, u[0] - 50, u[1], 0.8, 90); else hand(hg, u[0], u[1] - 50, 0.8, 180);
+    }
+  }
+  window.__geom = geom;
+}
+window.addEventListener('hashchange', render);
+window.addEventListener('resize', render);
+render();
+
+</script>
+</body>
+</html>

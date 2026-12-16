@@ -1,0 +1,472 @@
+{
+  "erodedMax": 16,
+  "ok": true,
+  "skipPrefixes": [
+    "celebration-",
+    "play-stuck-",
+    "hint-"
+  ],
+  "skipReason": "timing dependent: captured mid-animation after a wait step, or during a hint's pulse, which never rests (hint-move is also random); the C1 scenario checks each hint's kind and rings",
+  "shots": {
+    "celebration-L1_600x830.png": {
+      "skipped": "timing dependent: captured mid-animation after a wait step, or during a hint's pulse, which never rests (hint-move is also random); the C1 scenario checks each hint's kind and rings"
+    },
+    "celebration-L1_600x960.png": {
+      "skipped": "timing dependent: captured mid-animation after a wait step, or during a hint's pulse, which never rests (hint-move is also random); the C1 scenario checks each hint's kind and rings"
+    },
+    "celebration-L1_960x470.png": {
+      "skipped": "timing dependent: captured mid-animation after a wait step, or during a hint's pulse, which never rests (hint-move is also random); the C1 scenario checks each hint's kind and rings"
+    },
+    "celebration-L1_960x600.png": {
+      "skipped": "timing dependent: captured mid-animation after a wait step, or during a hint's pulse, which never rests (hint-move is also random); the C1 scenario checks each hint's kind and rings"
+    },
+    "celebration-L2_600x830.png": {
+      "skipped": "timing dependent: captured mid-animation after a wait step, or during a hint's pulse, which never rests (hint-move is also random); the C1 scenario checks each hint's kind and rings"
+    },
+    "celebration-L2_600x960.png": {
+      "skipped": "timing dependent: captured mid-animation after a wait step, or during a hint's pulse, which never rests (hint-move is also random); the C1 scenario checks each hint's kind and rings"
+    },
+    "celebration-L2_960x470.png": {
+      "skipped": "timing dependent: captured mid-animation after a wait step, or during a hint's pulse, which never rests (hint-move is also random); the C1 scenario checks each hint's kind and rings"
+    },
+    "celebration-L2_960x600.png": {
+      "skipped": "timing dependent: captured mid-animation after a wait step, or during a hint's pulse, which never rests (hint-move is also random); the C1 scenario checks each hint's kind and rings"
+    },
+    "celebration-L3_600x830.png": {
+      "skipped": "timing dependent: captured mid-animation after a wait step, or during a hint's pulse, which never rests (hint-move is also random); the C1 scenario checks each hint's kind and rings"
+    },
+    "celebration-L3_600x960.png": {
+      "skipped": "timing dependent: captured mid-animation after a wait step, or during a hint's pulse, which never rests (hint-move is also random); the C1 scenario checks each hint's kind and rings"
+    },
+    "celebration-L3_960x470.png": {
+      "skipped": "timing dependent: captured mid-animation after a wait step, or during a hint's pulse, which never rests (hint-move is also random); the C1 scenario checks each hint's kind and rings"
+    },
+    "celebration-L3_960x600.png": {
+      "skipped": "timing dependent: captured mid-animation after a wait step, or during a hint's pulse, which never rests (hint-move is also random); the C1 scenario checks each hint's kind and rings"
+    },
+    "celebration-L4_600x830.png": {
+      "skipped": "timing dependent: captured mid-animation after a wait step, or during a hint's pulse, which never rests (hint-move is also random); the C1 scenario checks each hint's kind and rings"
+    },
+    "celebration-L4_600x960.png": {
+      "skipped": "timing dependent: captured mid-animation after a wait step, or during a hint's pulse, which never rests (hint-move is also random); the C1 scenario checks each hint's kind and rings"
+    },
+    "celebration-L4_960x470.png": {
+      "skipped": "timing dependent: captured mid-animation after a wait step, or during a hint's pulse, which never rests (hint-move is also random); the C1 scenario checks each hint's kind and rings"
+    },
+    "celebration-L4_960x600.png": {
+      "skipped": "timing dependent: captured mid-animation after a wait step, or during a hint's pulse, which never rests (hint-move is also random); the C1 scenario checks each hint's kind and rings"
+    },
+    "celebration-L5_600x830.png": {
+      "skipped": "timing dependent: captured mid-animation after a wait step, or during a hint's pulse, which never rests (hint-move is also random); the C1 scenario checks each hint's kind and rings"
+    },
+    "celebration-L5_600x960.png": {
+      "skipped": "timing dependent: captured mid-animation after a wait step, or during a hint's pulse, which never rests (hint-move is also random); the C1 scenario checks each hint's kind and rings"
+    },
+    "celebration-L5_960x470.png": {
+      "skipped": "timing dependent: captured mid-animation after a wait step, or during a hint's pulse, which never rests (hint-move is also random); the C1 scenario checks each hint's kind and rings"
+    },
+    "celebration-L5_960x600.png": {
+      "skipped": "timing dependent: captured mid-animation after a wait step, or during a hint's pulse, which never rests (hint-move is also random); the C1 scenario checks each hint's kind and rings"
+    },
+    "celebration-L6_600x830.png": {
+      "skipped": "timing dependent: captured mid-animation after a wait step, or during a hint's pulse, which never rests (hint-move is also random); the C1 scenario checks each hint's kind and rings"
+    },
+    "celebration-L6_600x960.png": {
+      "skipped": "timing dependent: captured mid-animation after a wait step, or during a hint's pulse, which never rests (hint-move is also random); the C1 scenario checks each hint's kind and rings"
+    },
+    "celebration-L6_960x470.png": {
+      "skipped": "timing dependent: captured mid-animation after a wait step, or during a hint's pulse, which never rests (hint-move is also random); the C1 scenario checks each hint's kind and rings"
+    },
+    "celebration-L6_960x600.png": {
+      "skipped": "timing dependent: captured mid-animation after a wait step, or during a hint's pulse, which never rests (hint-move is also random); the C1 scenario checks each hint's kind and rings"
+    },
+    "celebration-L7_600x830.png": {
+      "skipped": "timing dependent: captured mid-animation after a wait step, or during a hint's pulse, which never rests (hint-move is also random); the C1 scenario checks each hint's kind and rings"
+    },
+    "celebration-L7_600x960.png": {
+      "skipped": "timing dependent: captured mid-animation after a wait step, or during a hint's pulse, which never rests (hint-move is also random); the C1 scenario checks each hint's kind and rings"
+    },
+    "celebration-L7_960x470.png": {
+      "skipped": "timing dependent: captured mid-animation after a wait step, or during a hint's pulse, which never rests (hint-move is also random); the C1 scenario checks each hint's kind and rings"
+    },
+    "celebration-L7_960x600.png": {
+      "skipped": "timing dependent: captured mid-animation after a wait step, or during a hint's pulse, which never rests (hint-move is also random); the C1 scenario checks each hint's kind and rings"
+    },
+    "celebration-L8_600x830.png": {
+      "skipped": "timing dependent: captured mid-animation after a wait step, or during a hint's pulse, which never rests (hint-move is also random); the C1 scenario checks each hint's kind and rings"
+    },
+    "celebration-L8_600x960.png": {
+      "skipped": "timing dependent: captured mid-animation after a wait step, or during a hint's pulse, which never rests (hint-move is also random); the C1 scenario checks each hint's kind and rings"
+    },
+    "celebration-L8_960x470.png": {
+      "skipped": "timing dependent: captured mid-animation after a wait step, or during a hint's pulse, which never rests (hint-move is also random); the C1 scenario checks each hint's kind and rings"
+    },
+    "celebration-L8_960x600.png": {
+      "skipped": "timing dependent: captured mid-animation after a wait step, or during a hint's pulse, which never rests (hint-move is also random); the C1 scenario checks each hint's kind and rings"
+    },
+    "choice-marked-L1_600x830.png": {
+      "differing": 0.0067,
+      "afterErosion": 0
+    },
+    "choice-marked-L1_600x960.png": {
+      "differing": 0.0061,
+      "afterErosion": 0
+    },
+    "choice-marked-L1_960x470.png": {
+      "differing": 0.0079,
+      "afterErosion": 0
+    },
+    "choice-marked-L1_960x600.png": {
+      "differing": 0.00645,
+      "afterErosion": 0
+    },
+    "choice-marked-L2_600x830.png": {
+      "differing": 0.0067,
+      "afterErosion": 0
+    },
+    "choice-marked-L2_600x960.png": {
+      "differing": 0.0061,
+      "afterErosion": 0
+    },
+    "choice-marked-L2_960x470.png": {
+      "differing": 0.00792,
+      "afterErosion": 0
+    },
+    "choice-marked-L2_960x600.png": {
+      "differing": 0.00649,
+      "afterErosion": 0
+    },
+    "choice-marked-L3_600x830.png": {
+      "differing": 0.00679,
+      "afterErosion": 0
+    },
+    "choice-marked-L3_600x960.png": {
+      "differing": 0.0061,
+      "afterErosion": 0
+    },
+    "choice-marked-L3_960x470.png": {
+      "differing": 0.00791,
+      "afterErosion": 0
+    },
+    "choice-marked-L3_960x600.png": {
+      "differing": 0.00657,
+      "afterErosion": 0
+    },
+    "choice-marked-L4_600x830.png": {
+      "differing": 0.00679,
+      "afterErosion": 0
+    },
+    "choice-marked-L4_600x960.png": {
+      "differing": 0.00635,
+      "afterErosion": 0
+    },
+    "choice-marked-L4_960x470.png": {
+      "differing": 0.00791,
+      "afterErosion": 0
+    },
+    "choice-marked-L4_960x600.png": {
+      "differing": 0.00645,
+      "afterErosion": 0
+    },
+    "choice-marked-L5_600x830.png": {
+      "differing": 0.00669,
+      "afterErosion": 0
+    },
+    "choice-marked-L5_600x960.png": {
+      "differing": 0.00611,
+      "afterErosion": 0
+    },
+    "choice-marked-L5_960x470.png": {
+      "differing": 0.00806,
+      "afterErosion": 0
+    },
+    "choice-marked-L5_960x600.png": {
+      "differing": 0.00646,
+      "afterErosion": 0
+    },
+    "choice-marked-L6_600x830.png": {
+      "differing": 0.00673,
+      "afterErosion": 0
+    },
+    "choice-marked-L6_600x960.png": {
+      "differing": 0.0061,
+      "afterErosion": 0
+    },
+    "choice-marked-L6_960x470.png": {
+      "differing": 0.00792,
+      "afterErosion": 0
+    },
+    "choice-marked-L6_960x600.png": {
+      "differing": 0.00657,
+      "afterErosion": 0
+    },
+    "choice-marked-L7_600x830.png": {
+      "differing": 0.0068,
+      "afterErosion": 0
+    },
+    "choice-marked-L7_600x960.png": {
+      "differing": 0.00616,
+      "afterErosion": 0
+    },
+    "choice-marked-L7_960x470.png": {
+      "differing": 0.0081,
+      "afterErosion": 0
+    },
+    "choice-marked-L7_960x600.png": {
+      "differing": 0.00647,
+      "afterErosion": 0
+    },
+    "choice-marked-L8_600x830.png": {
+      "differing": 0.00681,
+      "afterErosion": 0
+    },
+    "choice-marked-L8_600x960.png": {
+      "differing": 0.00606,
+      "afterErosion": 0
+    },
+    "choice-marked-L8_960x470.png": {
+      "differing": 0.00811,
+      "afterErosion": 0
+    },
+    "choice-marked-L8_960x600.png": {
+      "differing": 0.00648,
+      "afterErosion": 0
+    },
+    "choice_600x830.png": {
+      "differing": 0.00629,
+      "afterErosion": 0
+    },
+    "choice_600x960.png": {
+      "differing": 0.00575,
+      "afterErosion": 0
+    },
+    "choice_960x470.png": {
+      "differing": 0.00745,
+      "afterErosion": 0
+    },
+    "choice_960x600.png": {
+      "differing": 0.00611,
+      "afterErosion": 0
+    },
+    "hint-cancel-L1_600x830.png": {
+      "skipped": "timing dependent: captured mid-animation after a wait step, or during a hint's pulse, which never rests (hint-move is also random); the C1 scenario checks each hint's kind and rings"
+    },
+    "hint-cancel-L1_600x960.png": {
+      "skipped": "timing dependent: captured mid-animation after a wait step, or during a hint's pulse, which never rests (hint-move is also random); the C1 scenario checks each hint's kind and rings"
+    },
+    "hint-cancel-L1_960x470.png": {
+      "skipped": "timing dependent: captured mid-animation after a wait step, or during a hint's pulse, which never rests (hint-move is also random); the C1 scenario checks each hint's kind and rings"
+    },
+    "hint-cancel-L1_960x600.png": {
+      "skipped": "timing dependent: captured mid-animation after a wait step, or during a hint's pulse, which never rests (hint-move is also random); the C1 scenario checks each hint's kind and rings"
+    },
+    "hint-destination-L1_600x830.png": {
+      "skipped": "timing dependent: captured mid-animation after a wait step, or during a hint's pulse, which never rests (hint-move is also random); the C1 scenario checks each hint's kind and rings"
+    },
+    "hint-destination-L1_600x960.png": {
+      "skipped": "timing dependent: captured mid-animation after a wait step, or during a hint's pulse, which never rests (hint-move is also random); the C1 scenario checks each hint's kind and rings"
+    },
+    "hint-destination-L1_960x470.png": {
+      "skipped": "timing dependent: captured mid-animation after a wait step, or during a hint's pulse, which never rests (hint-move is also random); the C1 scenario checks each hint's kind and rings"
+    },
+    "hint-destination-L1_960x600.png": {
+      "skipped": "timing dependent: captured mid-animation after a wait step, or during a hint's pulse, which never rests (hint-move is also random); the C1 scenario checks each hint's kind and rings"
+    },
+    "hint-move-L1_600x830.png": {
+      "skipped": "timing dependent: captured mid-animation after a wait step, or during a hint's pulse, which never rests (hint-move is also random); the C1 scenario checks each hint's kind and rings"
+    },
+    "hint-move-L1_600x960.png": {
+      "skipped": "timing dependent: captured mid-animation after a wait step, or during a hint's pulse, which never rests (hint-move is also random); the C1 scenario checks each hint's kind and rings"
+    },
+    "hint-move-L1_960x470.png": {
+      "skipped": "timing dependent: captured mid-animation after a wait step, or during a hint's pulse, which never rests (hint-move is also random); the C1 scenario checks each hint's kind and rings"
+    },
+    "hint-move-L1_960x600.png": {
+      "skipped": "timing dependent: captured mid-animation after a wait step, or during a hint's pulse, which never rests (hint-move is also random); the C1 scenario checks each hint's kind and rings"
+    },
+    "hint-undo-L1_600x830.png": {
+      "skipped": "timing dependent: captured mid-animation after a wait step, or during a hint's pulse, which never rests (hint-move is also random); the C1 scenario checks each hint's kind and rings"
+    },
+    "hint-undo-L1_600x960.png": {
+      "skipped": "timing dependent: captured mid-animation after a wait step, or during a hint's pulse, which never rests (hint-move is also random); the C1 scenario checks each hint's kind and rings"
+    },
+    "hint-undo-L1_960x470.png": {
+      "skipped": "timing dependent: captured mid-animation after a wait step, or during a hint's pulse, which never rests (hint-move is also random); the C1 scenario checks each hint's kind and rings"
+    },
+    "hint-undo-L1_960x600.png": {
+      "skipped": "timing dependent: captured mid-animation after a wait step, or during a hint's pulse, which never rests (hint-move is also random); the C1 scenario checks each hint's kind and rings"
+    },
+    "play-empty-L1_600x830.png": {
+      "differing": 0.00257,
+      "afterErosion": 0
+    },
+    "play-empty-L1_600x960.png": {
+      "differing": 0.00219,
+      "afterErosion": 0
+    },
+    "play-empty-L1_960x470.png": {
+      "differing": 0.00292,
+      "afterErosion": 0
+    },
+    "play-empty-L1_960x600.png": {
+      "differing": 0.00229,
+      "afterErosion": 0
+    },
+    "play-empty-L2_600x830.png": {
+      "differing": 0.00222,
+      "afterErosion": 0
+    },
+    "play-empty-L2_600x960.png": {
+      "differing": 0.00271,
+      "afterErosion": 0
+    },
+    "play-empty-L2_960x470.png": {
+      "differing": 0.00258,
+      "afterErosion": 0
+    },
+    "play-empty-L2_960x600.png": {
+      "differing": 0.00196,
+      "afterErosion": 0
+    },
+    "play-empty-L3_600x830.png": {
+      "differing": 0.00227,
+      "afterErosion": 0
+    },
+    "play-empty-L3_600x960.png": {
+      "differing": 0.00197,
+      "afterErosion": 0
+    },
+    "play-empty-L3_960x470.png": {
+      "differing": 0.00259,
+      "afterErosion": 0
+    },
+    "play-empty-L3_960x600.png": {
+      "differing": 0.00203,
+      "afterErosion": 0
+    },
+    "play-empty-L4_600x830.png": {
+      "differing": 0.00284,
+      "afterErosion": 0
+    },
+    "play-empty-L4_600x960.png": {
+      "differing": 0.00245,
+      "afterErosion": 0
+    },
+    "play-empty-L4_960x470.png": {
+      "differing": 0.00309,
+      "afterErosion": 0
+    },
+    "play-empty-L4_960x600.png": {
+      "differing": 0.00257,
+      "afterErosion": 0
+    },
+    "play-empty-L5_600x830.png": {
+      "differing": 0.00311,
+      "afterErosion": 0
+    },
+    "play-empty-L5_600x960.png": {
+      "differing": 0.00263,
+      "afterErosion": 0
+    },
+    "play-empty-L5_960x470.png": {
+      "differing": 0.00331,
+      "afterErosion": 0
+    },
+    "play-empty-L5_960x600.png": {
+      "differing": 0.00279,
+      "afterErosion": 0
+    },
+    "play-empty-L6_600x830.png": {
+      "differing": 0.00348,
+      "afterErosion": 0
+    },
+    "play-empty-L6_600x960.png": {
+      "differing": 0.003,
+      "afterErosion": 0
+    },
+    "play-empty-L6_960x470.png": {
+      "differing": 0.00435,
+      "afterErosion": 0
+    },
+    "play-empty-L6_960x600.png": {
+      "differing": 0.0031,
+      "afterErosion": 0
+    },
+    "play-empty-L7_600x830.png": {
+      "differing": 0.00369,
+      "afterErosion": 0
+    },
+    "play-empty-L7_600x960.png": {
+      "differing": 0.00317,
+      "afterErosion": 0
+    },
+    "play-empty-L7_960x470.png": {
+      "differing": 0.00417,
+      "afterErosion": 0
+    },
+    "play-empty-L7_960x600.png": {
+      "differing": 0.00331,
+      "afterErosion": 0
+    },
+    "play-empty-L8_600x830.png": {
+      "differing": 0.00436,
+      "afterErosion": 0
+    },
+    "play-empty-L8_600x960.png": {
+      "differing": 0.00375,
+      "afterErosion": 0
+    },
+    "play-empty-L8_960x470.png": {
+      "differing": 0.00467,
+      "afterErosion": 0
+    },
+    "play-empty-L8_960x600.png": {
+      "differing": 0.00385,
+      "afterErosion": 0
+    },
+    "play-origin-L1_600x830.png": {
+      "differing": 0.00361,
+      "afterErosion": 0
+    },
+    "play-origin-L1_600x960.png": {
+      "differing": 0.00312,
+      "afterErosion": 0
+    },
+    "play-origin-L1_960x470.png": {
+      "differing": 0.00407,
+      "afterErosion": 0
+    },
+    "play-origin-L1_960x600.png": {
+      "differing": 0.00319,
+      "afterErosion": 0
+    },
+    "play-stuck-L1_600x830.png": {
+      "skipped": "timing dependent: captured mid-animation after a wait step, or during a hint's pulse, which never rests (hint-move is also random); the C1 scenario checks each hint's kind and rings"
+    },
+    "play-stuck-L1_600x960.png": {
+      "skipped": "timing dependent: captured mid-animation after a wait step, or during a hint's pulse, which never rests (hint-move is also random); the C1 scenario checks each hint's kind and rings"
+    },
+    "play-stuck-L1_960x470.png": {
+      "skipped": "timing dependent: captured mid-animation after a wait step, or during a hint's pulse, which never rests (hint-move is also random); the C1 scenario checks each hint's kind and rings"
+    },
+    "play-stuck-L1_960x600.png": {
+      "skipped": "timing dependent: captured mid-animation after a wait step, or during a hint's pulse, which never rests (hint-move is also random); the C1 scenario checks each hint's kind and rings"
+    },
+    "play-under-way-L1_600x830.png": {
+      "differing": 0.00336,
+      "afterErosion": 0
+    },
+    "play-under-way-L1_600x960.png": {
+      "differing": 0.00288,
+      "afterErosion": 0
+    },
+    "play-under-way-L1_960x470.png": {
+      "differing": 0.00374,
+      "afterErosion": 0
+    },
+    "play-under-way-L1_960x600.png": {
+      "differing": 0.00294,
+      "afterErosion": 0
+    }
+  }
+}

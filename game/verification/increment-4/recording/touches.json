@@ -1,0 +1,62 @@
+[
+  {
+    "t_ms": 1152,
+    "bed": null,
+    "what": "card 1"
+  },
+  {
+    "t_ms": 2727,
+    "bed": 1,
+    "what": "choose origin"
+  },
+  {
+    "t_ms": 4259,
+    "bed": 0,
+    "what": "move to"
+  },
+  {
+    "t_ms": 6096,
+    "bed": 2,
+    "what": "choose origin"
+  },
+  {
+    "t_ms": 7625,
+    "bed": 1,
+    "what": "move to"
+  },
+  {
+    "t_ms": 9460,
+    "bed": 3,
+    "what": "choose (to be cancelled)"
+  },
+  {
+    "t_ms": 10996,
+    "bed": 3,
+    "what": "cancel: same ladybug touched again"
+  },
+  {
+    "t_ms": 12529,
+    "bed": 3,
+    "what": "choose origin"
+  },
+  {
+    "t_ms": 14062,
+    "bed": 0,
+    "what": "not here: no move possible on this bed"
+  },
+  {
+    "t_ms": 15692,
+    "bed": 2,
+    "what": "move to"
+  },
+  {
+    "t_ms": 17529,
+    "bed": 3,
+    "what": "choose origin"
+  },
+  {
+    "t_ms": 19061,
+    "bed": 4,
+    "what": "move to"
+  }
+]

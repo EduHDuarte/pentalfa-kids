@@ -1,0 +1,177 @@
+{
+  "specs/1-product/levels.md": {
+    "approved": "2026-12-16",
+    "basis": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sha256": "bbca319e9e51f19131d6987364940f4358e2566f2ec4d1e5366491499c1e68c8"
+  },
+  "specs/1-product/product.md": {
+    "approved": "2026-12-16",
+    "basis": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sha256": "a4dec363a942092e54aa7d4b0c45637562819f0a561f4e10e55356ff4f2a4ff0"
+  },
+  "specs/1-product/requirements.md": {
+    "approved": "2026-12-16",
+    "basis": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sha256": "bb8ba6a12e26dcce45ccf33d351ef7078398b31e047879d30014adc3606c6fc4"
+  },
+  "specs/1-product/rules.md": {
+    "approved": "2026-12-16",
+    "basis": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sha256": "f9777405145b9ee2276f0057d640d2189d2262b942a38c929862f278c60e8d0f"
+  },
+  "specs/1-product/scope.md": {
+    "approved": "2026-12-16",
+    "basis": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sha256": "8263ba3ea9ba970dbd17ffc2aa31db960d233570c5ce1b23009b9d54bc80c18c"
+  },
+  "specs/2-flows/F-01-prepare-tablet.md": {
+    "approved": "2026-12-01",
+    "basis": "4738d19cf5d4745fb6ade48aaf00f69a6559e16d173198e7939400a6923a15e2",
+    "sha256": "be5b4e37a5416ac53aa408e973322888af7bf43a49709ebb9c8c7807151d1c38"
+  },
+  "specs/2-flows/F-02-open-game.md": {
+    "approved": "2026-12-01",
+    "basis": "4738d19cf5d4745fb6ade48aaf00f69a6559e16d173198e7939400a6923a15e2",
+    "sha256": "136a9486a1974375c2a8a1042863740db8f44ffb790fd7e3e0d36f8437d4782d"
+  },
+  "specs/2-flows/F-03-choose-level.md": {
+    "approved": "2026-12-01",
+    "basis": "4738d19cf5d4745fb6ade48aaf00f69a6559e16d173198e7939400a6923a15e2",
+    "sha256": "59eff842b30b486b9bbee6c91113fbd85a45b72995a73cbb6ab4524d80157eb4"
+  },
+  "specs/2-flows/F-04-make-move.md": {
+    "approved": "2026-12-01",
+    "basis": "4738d19cf5d4745fb6ade48aaf00f69a6559e16d173198e7939400a6923a15e2",
+    "sha256": "db4f40a2d1d22f5aaf46cf2ecd5ba3931cdaa94e63f4632de079f1e1afc0782c"
+  },
+  "specs/2-flows/F-05-hint.md": {
+    "approved": "2026-12-01",
+    "basis": "4738d19cf5d4745fb6ade48aaf00f69a6559e16d173198e7939400a6923a15e2",
+    "sha256": "e5b7d430f426b31fced0ae2d1d6f8e62c971f3a01c5048ff21f8f5e298253ee9"
+  },
+  "specs/2-flows/F-06-undo-start-over.md": {
+    "approved": "2026-12-01",
+    "basis": "4738d19cf5d4745fb6ade48aaf00f69a6559e16d173198e7939400a6923a15e2",
+    "sha256": "4d31755a206645b55e21644465f5324b4d421d2acee7662847704102e4fcd422"
+  },
+  "specs/2-flows/F-07-stuck.md": {
+    "approved": "2026-12-01",
+    "basis": "4738d19cf5d4745fb6ade48aaf00f69a6559e16d173198e7939400a6923a15e2",
+    "sha256": "1bde49fe85f5cd62532a1117d3355f18c46d37ac8488a7a978bed58196b9194a"
+  },
+  "specs/2-flows/F-08-win.md": {
+    "approved": "2026-12-01",
+    "basis": "4738d19cf5d4745fb6ade48aaf00f69a6559e16d173198e7939400a6923a15e2",
+    "sha256": "1856595f9a2424e7d09cdb8ff409ff0192d20cac1ff83e8c3d777c314174b20d"
+  },
+  "specs/2-flows/F-09-leave-level.md": {
+    "approved": "2026-12-01",
+    "basis": "4738d19cf5d4745fb6ade48aaf00f69a6559e16d173198e7939400a6923a15e2",
+    "sha256": "cfc792f3ef6eaf75861609062a25c3396f6837683ae58cbdf378761d27df6074"
+  },
+  "specs/2-flows/F-10-reset.md": {
+    "approved": "2026-12-01",
+    "basis": "4738d19cf5d4745fb6ade48aaf00f69a6559e16d173198e7939400a6923a15e2",
+    "sha256": "76c6e9ab1b8ddeebcac5ddaea2e354dccd8db02c8236cd96807fad12f3c81ea6"
+  },
+  "specs/2-flows/F-11-interruptions.md": {
+    "approved": "2026-12-01",
+    "basis": "4738d19cf5d4745fb6ade48aaf00f69a6559e16d173198e7939400a6923a15e2",
+    "sha256": "b37f975943b9738b9515e6074c507786f912448bdac6b5507228494ddb02759d"
+  },
+  "specs/2-flows/index.md": {
+    "approved": "2026-12-01",
+    "basis": "4738d19cf5d4745fb6ade48aaf00f69a6559e16d173198e7939400a6923a15e2",
+    "sha256": "5da238235e59d68c55d0576b3d64da9568baaca769cf3d8901d5765e28acf333"
+  },
+  "specs/3-screens/S-01-level-choice.html": {
+    "approved": "2026-12-01",
+    "basis": "af73aca9c689d6d910d4828931bb844cc812c1999963e53734a96a984b44be11",
+    "sha256": "2cf9bcc379bc7ceb8df2ec4ff155e8131333bdf6ab12bcb8d31d3f4424e78ede"
+  },
+  "specs/3-screens/S-01-level-choice.md": {
+    "approved": "2026-12-01",
+    "basis": "af73aca9c689d6d910d4828931bb844cc812c1999963e53734a96a984b44be11",
+    "sha256": "3ae1f30931dc7fb62c4972e44f55078fe2db28b536891c9f326af3e874993a80"
+  },
+  "specs/3-screens/S-02-level.html": {
+    "approved": "2026-12-01",
+    "basis": "af73aca9c689d6d910d4828931bb844cc812c1999963e53734a96a984b44be11",
+    "sha256": "c49090685c14abc758fcc0fc676799688952d9de02d49696b99b97f63fe18cba"
+  },
+  "specs/3-screens/S-02-level.md": {
+    "approved": "2026-12-01",
+    "basis": "af73aca9c689d6d910d4828931bb844cc812c1999963e53734a96a984b44be11",
+    "sha256": "a85b734a49f187125498a5e97bc060e210e59e0b90fa46e994dc4a4888875330"
+  },
+  "specs/3-screens/index.md": {
+    "approved": "2026-12-01",
+    "basis": "af73aca9c689d6d910d4828931bb844cc812c1999963e53734a96a984b44be11",
+    "sha256": "566483dec5c7860b84e6cc2e8e70f0d5222908cd6231dc357ca85739ee6518bc"
+  },
+  "specs/4-components/C-01-board.md": {
+    "approved": "2026-12-01",
+    "basis": "0bcce6ad013cbefa4fc7ae7f10d5e20f438c3409640338b56a5d39287a6c5f0a",
+    "sha256": "3d414f8dadf4b46eb0b6f3246331a8727185be5afa4b2acfb6d0cf98f6a7e291"
+  },
+  "specs/4-components/C-02-point.md": {
+    "approved": "2026-12-01",
+    "basis": "0bcce6ad013cbefa4fc7ae7f10d5e20f438c3409640338b56a5d39287a6c5f0a",
+    "sha256": "a1d6f48f712a87057520ae7a52720a1f5dbd1d59abadbd55c71e128ad6f80663"
+  },
+  "specs/4-components/C-03-ladybug.md": {
+    "approved": "2026-12-01",
+    "basis": "0bcce6ad013cbefa4fc7ae7f10d5e20f438c3409640338b56a5d39287a6c5f0a",
+    "sha256": "e67dff87b23f1dbe70094acf48fffe96a993e2f060812f8f634095f3302ec42f"
+  },
+  "specs/4-components/C-04-reserve.md": {
+    "approved": "2026-12-01",
+    "basis": "0bcce6ad013cbefa4fc7ae7f10d5e20f438c3409640338b56a5d39287a6c5f0a",
+    "sha256": "49bd34eaed6449d3b64e078365587536d788a69aa82c6427c125519a8cca7f0c"
+  },
+  "specs/4-components/C-05-control-button.md": {
+    "approved": "2026-12-01",
+    "basis": "0bcce6ad013cbefa4fc7ae7f10d5e20f438c3409640338b56a5d39287a6c5f0a",
+    "sha256": "26b24e02547e181f207dfb249e94d7446735d043446eb65e27cb74182629de55"
+  },
+  "specs/4-components/C-06-hint-marker.md": {
+    "approved": "2026-12-01",
+    "basis": "0bcce6ad013cbefa4fc7ae7f10d5e20f438c3409640338b56a5d39287a6c5f0a",
+    "sha256": "17ea63754c3190a8089029cfbec49dd8de97279055fe51382b28b8d764f8970d"
+  },
+  "specs/4-components/C-07-level-card.md": {
+    "approved": "2026-12-01",
+    "basis": "0bcce6ad013cbefa4fc7ae7f10d5e20f438c3409640338b56a5d39287a6c5f0a",
+    "sha256": "a3f8f3ca558c41483cd429d4b582d9e4c27b8e7f1b73912b955be19c7ba91118"
+  },
+  "specs/4-components/C-08-win-mark.md": {
+    "approved": "2026-12-01",
+    "basis": "0bcce6ad013cbefa4fc7ae7f10d5e20f438c3409640338b56a5d39287a6c5f0a",
+    "sha256": "9dec465e2fac1aa121370cf435214a82af09d81be0170bf6a2057535756b61ea"
+  },
+  "specs/4-components/C-09-reset-control.md": {
+    "approved": "2026-12-01",
+    "basis": "0bcce6ad013cbefa4fc7ae7f10d5e20f438c3409640338b56a5d39287a6c5f0a",
+    "sha256": "21b1aeb4c0fc61c93d702928df306ed817cba96ad344c8e70458ee997d801601"
+  },
+  "specs/4-components/index.md": {
+    "approved": "2026-12-01",
+    "basis": "0bcce6ad013cbefa4fc7ae7f10d5e20f438c3409640338b56a5d39287a6c5f0a",
+    "sha256": "9475668f83271998f81dc1c73d1673db0e0a07cb36ecdc2be79f46b219e1de60"
+  },
+  "specs/5-architecture/architecture.md": {
+    "approved": "2026-12-01",
+    "basis": "cbf8700b6590734ccf8306a08fa3387e0e4a24dcad9ad46ab7b255cdae065bdd",
+    "sha256": "0ed81992fb871764fc98b130210f7e179461f3599c481f3c67c1f566dc7876a3"
+  },
+  "specs/5-architecture/plan.md": {
+    "approved": "2026-12-01",
+    "basis": "cbf8700b6590734ccf8306a08fa3387e0e4a24dcad9ad46ab7b255cdae065bdd",
+    "sha256": "2b3253ce27d4c882175ff75d2c475a77259e5f10ce6ee14f5531ef494216a7cd"
+  },
+  "specs/5-architecture/verification.md": {
+    "approved": "2026-12-01",
+    "basis": "cbf8700b6590734ccf8306a08fa3387e0e4a24dcad9ad46ab7b255cdae065bdd",
+    "sha256": "aface348fc1be4ccb9fb3b676727fc2b4d80ff3ce59232ad55919141b3f85566"
+  }
+}
